@@ -821,6 +821,17 @@ class TestDatevExport(TransactionCase):
         with self.assertRaises(UserError):
             self.DatevExportObj.export_zip_invoice(in_invoice.ids + out_invoice.ids)
 
+    def test_account_leading_zero(self):
+        """DATEV doesn't accept account 0480 of the SKR03 with a leading zero"""
+        invoice = self.create_in_invoice(self.vendor_de, self.start_date, self.end_date)
+        invoice.invoice_line_ids.account_id.code = "0480"
+        generator = self.env["datev.xml.generator"]
+        _name, xml = generator.generate_xml_invoice(invoice, check_xsd=True)
+        self.assertEqual(
+            etree.fromstring(xml).xpath("//@account_no"),
+            ["480"] * len(invoice.invoice_line_ids),
+        )
+
     def test_period(self):
         checks = [
             ("day", (2022, 6, 15), (2022, 6, 14), (2022, 6, 14)),
