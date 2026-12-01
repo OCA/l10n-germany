@@ -9,6 +9,7 @@ class TestMisReportsSKR03(AccountTestInvoicingCommon):
     country_code = "DE"
     chart_template = "de_skr03"
     bs_report = "l10n_de_mis_reports.mis_report_bs_skr03"
+    pl_report = "l10n_de_mis_reports.mis_report_pl_skr03"
     # Debit positive, credit negative; the bank account takes the difference
     lines_2025 = {"8400": -1000}
     lines_2026 = {
@@ -71,12 +72,17 @@ class TestMisReportsSKR03(AccountTestInvoicingCommon):
         self.assertEqual(kpis["gewinn_des_jahres"], -self.profit)
         self.assertEqual(kpis["gewinn_verlustvortrag"], -1000)
 
+    def test_profit_and_loss(self):
+        kpis = self._evaluate(self.pl_report)
+        self.assertEqual(kpis["gewinn_verlust"], self.profit)
+
 
 @tagged("post_install", "-at_install")
 class TestMisReportsSKR04(TestMisReportsSKR03):
     allow_inherited_tests_method = True
     chart_template = "de_skr04"
     bs_report = "l10n_de_mis_reports.mis_report_bs_skr04"
+    pl_report = "l10n_de_mis_reports.mis_report_pl_skr04"
     lines_2025 = {"4400": -1000}
     lines_2026 = {
         "1000": 800,
