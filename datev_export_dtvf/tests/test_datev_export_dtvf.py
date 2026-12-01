@@ -3,14 +3,14 @@
 import base64
 import datetime
 import io
-import unittest
 import zipfile
+from unittest.mock import patch
 
 from dateutil.relativedelta import relativedelta
 
 from odoo.exceptions import ValidationError
 from odoo.tests import Form
-from odoo.tests.common import TransactionCase, can_import
+from odoo.tests.common import TransactionCase
 
 
 class TestDatevExportDtvf(TransactionCase):
@@ -183,17 +183,71 @@ class TestDatevExportDtvf(TransactionCase):
         self.wizard.action_generate()
         self.assertTrue(self.customer.l10n_de_datev_export_identifier_customer)
 
-    @unittest.skipUnless(
-        can_import("odoo.addons.l10n_de_datev_reports"),
-        "l10n_de_datev_reports is not installed, not testing it",
-    )
-    def test_ee(self):
-        """Test datev_partner_numbering = ee"""
-        self.wizard.company_id.datev_partner_numbering = "ee"
-        self.move.line_ids.write({"partner_id": self.customer.id})
-        self.customer.l10n_de_datev_identifier_customer = "424242"
+    def _enable_ee_numbering(self):
+        """Pretend l10n_de_reports is installed, as it is not available in CI"""
+        module_model = self.env["ir.module.module"]
+        installed = dict(module_model._installed(), l10n_de_reports=0)
+        with patch.object(type(module_model), "_installed", lambda self: installed):
+            company = self.wizard.company_id
+            self.assertIn("ee", dict(company._selection_datev_partner_numbering()))
+            company.datev_partner_numbering = "ee"
+
+    def test_partner_numbering_ee(self):
+        """Test datev_partner_numbering = ee uses the l10n_de_reports numbering"""
+        self._enable_ee_numbering()
+        company = self.wizard.company_id
+        self.assertEqual(company.datev_partner_numbering, "ee")
+        partner_id = self.customer.id
+        for code_length in (4, 6):
+            company.datev_account_code_length = code_length
+            self.assertEqual(
+                self.wizard._get_partner_number(self.customer, "customer"),
+                str(10**code_length + partner_id),
+            )
+            self.assertEqual(
+                self.wizard._get_partner_number(self.customer, "supplier"),
+                str(7 * 10**code_length + partner_id),
+            )
+        if "l10n_de_datev_identifier_customer" in self.customer._fields:
+            self.customer.l10n_de_datev_identifier_customer = 424242
+            self.assertEqual(
+                self.wizard._get_partner_number(self.customer, "customer"),
+                "424242",
+            )
+
+    def test_partner_numbering_ee_company(self):
+        """Test identifiers of the exported company are used, not the active one's"""
+        if "l10n_de_datev_identifier" not in self.customer._fields:
+            self.skipTest("l10n_de_reports is not installed")
+        self._enable_ee_numbering()
+        company = self.wizard.company_id
+        other_company = self.env["res.company"].create({"name": "Other company"})
+        self.customer.with_company(company).l10n_de_datev_identifier = 424242
+        self.customer.with_company(other_company).l10n_de_datev_identifier = 434343
+        # the other company is the active one
+        self.assertEqual(
+            self.wizard.with_company(other_company)._get_partner_number(
+                self.customer.with_company(other_company), "supplier"
+            ),
+            "424242",
+        )
+
+    def test_partner_numbering_ee_export(self):
+        """Test receivables are exported on the partner's DATEV account"""
+        self._enable_ee_numbering()
         self.move.action_post()
+        self.wizard.journal_ids = self.journal
         self.wizard.action_generate()
+        zip_buffer = io.BytesIO(base64.b64decode(self.wizard.file_data))
+        with zipfile.ZipFile(zip_buffer) as zip_file:
+            move_line_file_name = [
+                f for f in zip_file.namelist() if f.startswith("EXTF_Buchungsstapel")
+            ][0]
+            with zip_file.open(move_line_file_name) as move_line_file:
+                move_line = move_line_file.readlines()[2].decode("utf8")
+        konto, gegenkonto = move_line.split(";")[6:8]
+        self.assertEqual(konto, str(10**4 + self.customer.id))
+        self.assertEqual(gegenkonto, "4242")
 
     def test_cron(self):
         """Test the cronjob"""
