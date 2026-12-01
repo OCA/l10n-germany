@@ -1,6 +1,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 import base64
+import csv
 import datetime
 import io
 import unittest
@@ -137,6 +138,40 @@ class TestDatevExportDtvf(TransactionCase):
             with zip_file.open(move_line_file_name) as move_line_file:
                 move_line = move_line_file.readlines()[2].decode("utf8")
                 self.assertIn('"40"', move_line)
+
+    def test_partner_unique(self):
+        """Test every partner is exported once, whatever periods and moves"""
+        yesterday = datetime.date.today() - relativedelta(days=1)
+        second_range = self.env["date.range"].create(
+            {
+                "name": "second testrange",
+                "type_id": self.env["date.range.type"]
+                .create(
+                    {
+                        "name": "second testtype",
+                    }
+                )
+                .id,
+                "date_start": yesterday,
+                "date_end": yesterday,
+            }
+        )
+        self.wizard.period_ids += second_range
+        self.wizard.journal_ids = self.journal
+        self.move.partner_id = self.customer
+        second_move = self.move.copy({"date": yesterday})
+        (self.move + second_move).action_post()
+        self.wizard.action_generate()
+        zip_buffer = io.BytesIO(base64.b64decode(self.wizard.file_data))
+        with zipfile.ZipFile(zip_buffer) as zip_file:
+            lines = (
+                zip_file.read("EXTF_DebKred_Stamm.csv")
+                .decode("utf-8-sig")
+                .splitlines()[1:]
+            )
+        accounts = [row["Konto"] for row in csv.DictReader(lines, delimiter=";")]
+        self.assertIn(str(self.customer.id), accounts)
+        self.assertEqual(len(accounts), len(set(accounts)))
 
     def test_move_line_without_account(self):
         """

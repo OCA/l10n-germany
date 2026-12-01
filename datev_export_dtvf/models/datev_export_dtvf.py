@@ -100,7 +100,7 @@ class DatevExportDtvfExport(models.Model):
                     ],
                     order="date desc",
                 )
-                partners += moves.mapped("line_ids.partner_id") + moves.mapped(
+                partners |= moves.mapped("line_ids.partner_id") | moves.mapped(
                     "partner_id"
                 )
                 writer = DatevTransactionWriter(
