@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="l10n_de_gobd_export_view_form" model="ir.ui.view">
+        <field name="model">l10n.de.gobd.export</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="date_from" />
+                    <field name="date_to" />
+                </group>
+                <footer>
+                    <button
+                        name="action_export"
+                        string="Export"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="l10n_de_gobd_export_action" model="ir.actions.act_window">
+        <field name="name">GoBD Export</field>
+        <field name="res_model">l10n.de.gobd.export</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem
+        id="l10n_de_gobd_export_menu"
+        action="l10n_de_gobd_export_action"
+        parent="account.account_reports_legal_statements_menu"
+        groups="account.group_account_manager"
+    />
+</odoo>
