@@ -9,33 +9,37 @@
         <field name="dp">2</field>
     </record>
     <record id="style_l10n_de_level1_green" model="mis.report.style">
-        <field name="name">l10n_de level 1 green</field>
+        <field name="name">l10n_de level 1 heading</field>
         <field name="color_inherit" eval="0" />
-        <field name="color">#000000</field>
+        <field name="color">#212529</field>
         <field name="background_color_inherit" eval="0" />
-        <field name="background_color">#3bff3b</field>
+        <field name="background_color">#e9ecef</field>
         <field name="font_weight_inherit" eval="0" />
         <field name="font_weight">bold</field>
         <field name="font_size_inherit" eval="0" />
-        <field name="font_size">large</field>
+        <field name="font_size">medium</field>
     </record>
     <record id="style_l10n_de_level1_red" model="mis.report.style">
-        <field name="name">l10n_de level 1 red</field>
+        <field name="name">l10n_de level 1 heading liabilities</field>
         <field name="color_inherit" eval="0" />
-        <field name="color">#000000</field>
+        <field name="color">#212529</field>
         <field name="background_color_inherit" eval="0" />
-        <field name="background_color">#ff5719</field>
+        <field name="background_color">#e9ecef</field>
         <field name="font_weight_inherit" eval="0" />
         <field name="font_weight">bold</field>
         <field name="font_size_inherit" eval="0" />
-        <field name="font_size">large</field>
+        <field name="font_size">medium</field>
     </record>
     <record id="style_l10n_de_level1_total" model="mis.report.style">
         <field name="name">l10n_de level 1 total</field>
+        <field name="color_inherit" eval="0" />
+        <field name="color">#212529</field>
+        <field name="background_color_inherit" eval="0" />
+        <field name="background_color">#f5f5f5</field>
         <field name="font_weight_inherit" eval="0" />
         <field name="font_weight">bold</field>
         <field name="font_size_inherit" eval="0" />
-        <field name="font_size">large</field>
+        <field name="font_size">medium</field>
         <field name="indent_level_inherit" eval="0" />
         <field name="indent_level">1</field>
     </record>
@@ -58,6 +62,8 @@
     </record>
     <record id="style_l10n_de_level3_accounts" model="mis.report.style">
         <field name="name">l10n_de level 3 account</field>
+        <field name="color_inherit" eval="0" />
+        <field name="color">#6c757d</field>
         <field name="font_style_inherit" eval="0" />
         <field name="font_style">italic</field>
         <field name="font_size_inherit" eval="0" />
