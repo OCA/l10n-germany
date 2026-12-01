@@ -345,12 +345,16 @@ class DatevExportDtvfExport(models.Model):
                 )()
             return partner[field_name]
         elif self.company_id.datev_partner_numbering == "ee":
-            account_length = self.env["account.general.ledger"]._get_account_length()
-            return partner[
-                "l10n_de_datev_identifier{}".format(
-                    "_customer" if number_type == "customer" else ""
-                )
-            ] or str(
-                (1 if number_type == "customer" else 7) * 10**account_length
+            # same numbering as the DATEV export of l10n_de_reports
+            field_name = "l10n_de_datev_identifier{}".format(
+                "_customer" if number_type == "customer" else ""
+            )
+            # the identifiers are company dependent, read the exported company's
+            partner = partner.with_company(self.company_id)
+            identifier = field_name in partner._fields and partner[field_name]
+            return str(
+                identifier
+                or (1 if number_type == "customer" else 7)
+                * 10**self.company_id.datev_account_code_length
                 + partner.id
             )
