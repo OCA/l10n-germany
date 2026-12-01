@@ -15,16 +15,12 @@ msgstr ""
 
 #. module: datev_export
 #: model_terms:ir.ui.view,arch_db:datev_export.res_config_settings_view_form
-msgid ""
-"<span class=\"o_form_label\">Client Number</span>\n"
-"                                <span class=\"fa fa-lg fa-building-o\" title=\"Values set here are company-specific.\" aria-label=\"Values set here are company-specific.\" groups=\"base.group_multi_company\"/>"
+msgid "<span class=\"o_form_label\">Client Number</span>"
 msgstr ""
 
 #. module: datev_export
 #: model_terms:ir.ui.view,arch_db:datev_export.res_config_settings_view_form
-msgid ""
-"<span class=\"o_form_label\">Consultant Number</span>\n"
-"                                <span class=\"fa fa-lg fa-building-o\" title=\"Values set here are company-specific.\" aria-label=\"Values set here are company-specific.\" groups=\"base.group_multi_company\"/>"
+msgid "<span class=\"o_form_label\">Consultant Number</span>"
 msgstr ""
 
 #. module: datev_export
@@ -70,4 +66,9 @@ msgstr ""
 #: model:ir.model.fields,help:datev_export.field_res_company__datev_consultant_number
 #: model:ir.model.fields,help:datev_export.field_res_config_settings__datev_consultant_number
 msgid "Number from 1000 to 99999999"
+msgstr ""
+
+#. module: datev_export
+#: model_terms:ir.ui.view,arch_db:datev_export.res_config_settings_view_form
+msgid "Values set here are company-specific."
 msgstr ""
