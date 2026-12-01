@@ -96,7 +96,7 @@
         <field name="description">Total I. Immaterielle Vermögensgegenstände</field>
         <field
             name="expression"
-        >+ schutzrechte + konzessionen + firmenwert + anzahlungen</field>
+        >+ schutzrechte + konzessionen + firmenwert + geleistete_anzahlungen</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level3_total" />
@@ -394,7 +394,7 @@
         <field name="description">Total I. Vorräte</field>
         <field
             name="expression"
-        >+ roh_hilfs_betriebsstoffe + unfertige_leistungen + fertige_erzeugnisse + geleistete_anzahlungen</field>
+        >+ roh_hilfs_betriebsstoffe + unfertige_leistungen + fertige_erzeugnisse + anzahlungen</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level3_total" />
@@ -777,7 +777,7 @@
         <field name="description">5. Gewinn des Jahres</field>
         <field
             name="expression"
-        >bale[('account_type', '=', 'equity_unaffected')] + bale['|', ('account_type', '=', 'income'), ( 'account_type', '=', 'expense')] -balu['|', ('account_type', '=', 'income'),( 'account_type', '=', 'expense')]</field>
+        >bale[('account_type', 'in', ('income', 'income_other', 'expense', 'expense_depreciation', 'expense_direct_cost'))]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level3" />
@@ -807,7 +807,9 @@
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
-        <field name="expression">bals[2970%,2978%]</field>
+        <field
+            name="expression"
+        >bals[2970%,2975%,2977%,2978%] + balu[] + bale[('account_type', '=', 'equity_unaffected')]</field>
         <field name="auto_expand_accounts" eval="True" />
         <field
             name="auto_expand_accounts_style_id"
@@ -1064,7 +1066,7 @@
         >8. Sonst. Verbindlichkeiten aus Steuern, soziale Sicherheit</field>
         <field
             name="expression"
-        >bals[35%,36%,370%,371%,372%,373%,274%,375%,376%,377%,378%,3790%,38%]</field>
+        >bals[35%,36%,370%,371%,372%,373%,374%,375%,376%,377%,378%,3790%,3796%,3798%,3799%,38%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />

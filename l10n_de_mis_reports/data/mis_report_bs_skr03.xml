@@ -83,7 +83,7 @@
         <field name="report_id" ref="mis_report_bs_skr03" />
         <field name="name">geleistete_anzahlungen</field>
         <field name="description">4. Geleistete Anzahlungen</field>
-        <field name="expression">bals[0038%,0039%,0079%,171%,172%]</field>
+        <field name="expression">bals[0038%,0039%,0079%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level3" />
@@ -100,7 +100,7 @@
         <field name="description">Total I. Immaterielle Vermögensgegenstände</field>
         <field
             name="expression"
-        >+ schutzrechte + konzessionen + firmenwert + anzahlungen</field>
+        >+ schutzrechte + konzessionen + firmenwert + geleistete_anzahlungen</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level3_total" />
@@ -157,7 +157,7 @@
         >3. Andere Anlagen, Betriebs- u. Geschäftsausstattung</field>
         <field
             name="expression"
-        >bals[03%,041%,042%,043%,044%,045%,046%,047%,048%]</field>
+        >bals[03%,0400%,041%,042%,043%,044%,045%,046%,047%,048%,0490%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level3" />
@@ -372,7 +372,7 @@
         <field name="report_id" ref="mis_report_bs_skr03" />
         <field name="name">fertige_erzeugnisse</field>
         <field name="description">3. Fertige Erzeugnisse</field>
-        <field name="expression">bals[398%,71%]</field>
+        <field name="expression">bals[398%,71%,72%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level3" />
@@ -387,7 +387,7 @@
         <field name="report_id" ref="mis_report_bs_skr03" />
         <field name="name">anzahlungen</field>
         <field name="description">4. Geleistete Anzahlungen</field>
-        <field name="expression">bals[1510%,1511%,1516%,1517%,1518%,1793%]</field>
+        <field name="expression">bals[1510%,1511%,1516%,1517%,1518%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level3" />
@@ -404,7 +404,7 @@
         <field name="description">Total I. Vorräte</field>
         <field
             name="expression"
-        >+ roh_hilfs_betriebsstoffe + unfertige_leistungen + fertige_erzeugnisse + geleistete_anzahlungen</field>
+        >+ roh_hilfs_betriebsstoffe + unfertige_leistungen + fertige_erzeugnisse + anzahlungen</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level3_total" />
@@ -609,7 +609,7 @@
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level1_total" />
-        <field name="expression">bals[0980%,0984%,0985%,0986%,0990%,0992%]</field>
+        <field name="expression">bals[0980%,0984%,0985%,0986%]</field>
         <field name="auto_expand_accounts" eval="True" />
         <field
             name="auto_expand_accounts_style_id"
@@ -695,7 +695,7 @@
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
-        <field name="expression">bals[087%,18%]</field>
+        <field name="expression">bals[080%,081%,087%,18%]</field>
         <field name="auto_expand_accounts" eval="True" />
         <field
             name="auto_expand_accounts_style_id"
@@ -710,7 +710,7 @@
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
-        <field name="expression">bals[088%]</field>
+        <field name="expression">bals[0840%,0841%,0842%,0843%,0844%,0845%,088%]</field>
         <field name="auto_expand_accounts" eval="True" />
         <field
             name="auto_expand_accounts_style_id"
@@ -793,7 +793,7 @@
         <field name="description">5. Gewinn des Jahres</field>
         <field
             name="expression"
-        >bale[('account_type', '=', 'equity_unaffected')] + bale['|', ('account_type', '=', 'income'), ( 'account_type', '=', 'expense')] -balu['|', ('account_type', '=', 'income'),( 'account_type', '=', 'expense')]</field>
+        >bale[('account_type', 'in', ('income', 'income_other', 'expense', 'expense_depreciation', 'expense_direct_cost'))]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level3" />
@@ -823,7 +823,9 @@
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
-        <field name="expression">bals[0860%,0865%]</field>
+        <field
+            name="expression"
+        >bals[0860%,0865%] + balu[] + bale[('account_type', '=', 'equity_unaffected')]</field>
         <field name="auto_expand_accounts" eval="True" />
         <field
             name="auto_expand_accounts_style_id"
@@ -888,7 +890,7 @@
         <field
             name="description"
         >1. Rückstellungen f. Pensionen u. ä. Verpflichtungen</field>
-        <field name="expression">bals[0950%,0951%,0953%,0954%]</field>
+        <field name="expression">bals[0950%,0951%,0952%,0953%,0954%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
@@ -918,7 +920,7 @@
         <field name="report_id" ref="mis_report_bs_skr03" />
         <field name="name">rueckstellungen_sonstige</field>
         <field name="description">3. Sonstige Rückstellungen</field>
-        <field name="expression">bals[0964%,0965%,0966%,0967%,0969%,097%]</field>
+        <field name="expression">bals[0961%,0964%,0965%,0966%,0967%,0969%,097%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
@@ -1078,7 +1080,7 @@
         >8. Sonst. Verbindlichkeiten aus Steuern, soziale Sicherheit</field>
         <field
             name="expression"
-        >bals[075%,079%,1556%,1557%,1558%,1559%,156%,157%,158%,1593%,1650%,1651%,1655%,1658%,1665%,1666%,1667%,1668%,167%,169%,170%,1725%,1728%,1729%,173%,174%,175%,176%,177%,178%,179%,19%]</field>
+        >bals[073%,074%,075%,076%,077%,078%,079%,1556%,1557%,1558%,1559%,156%,157%,158%,1650%,1651%,1655%,1658%,1665%,1666%,1667%,1668%,167%,169%,170%,1725%,1728%,1729%,173%,174%,175%,176%,177%,178%,179%,19%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
