@@ -27,7 +27,7 @@ class ResCompany(models.Model):
 
     def _selection_datev_partner_numbering(self):
         reports_installed = (
-            "l10n_de_datev_reports" in self.env["ir.module.module"]._installed()
+            "l10n_de_reports" in self.env["ir.module.module"]._installed()
         )
         return (
             [("none", "None")]
