@@ -7,6 +7,40 @@ from odoo import api, fields, models
 class HrExpense(models.Model):
     _inherit = "hr.expense"
 
+    is_outside_trip_range = fields.Boolean(
+        string="Outside Trip Range",
+        compute="_compute_is_outside_trip_range",
+        help="Technical field: set when the travel dates of a meal allowance "
+        "are not within the date range of its trip.",
+    )
+
+    @api.depends(
+        "is_meal_allowance",
+        "travel_begin",
+        "travel_end",
+        "trip_id.start_date",
+        "trip_id.end_date",
+    )
+    def _compute_is_outside_trip_range(self):
+        for expense in self:
+            trip = expense.trip_id
+            expense.is_outside_trip_range = bool(
+                expense.is_meal_allowance
+                and trip
+                and (
+                    (
+                        expense.travel_begin
+                        and trip.start_date
+                        and expense.travel_begin < trip.start_date
+                    )
+                    or (
+                        expense.travel_end
+                        and trip.end_date
+                        and expense.travel_end > trip.end_date
+                    )
+                )
+            )
+
     @api.onchange("trip_id", "is_meal_allowance")
     def _onchange_trip_id_fill_travel_info(self):
         """Prefill the travel information of a meal allowance from its trip.

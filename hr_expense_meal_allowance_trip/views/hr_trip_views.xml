@@ -31,6 +31,23 @@
                     name="context"
                 >{'search_default_open_trips': 1, 'default_employee_id': employee_id, 'default_name': name, 'default_partner_id': customer_id, 'default_start_date': travel_begin, 'default_end_date': travel_end}</attribute>
             </xpath>
+            <xpath expr="//form/sheet" position="before">
+                <field name="is_outside_trip_range" invisible="1" />
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    name="warning_outside_trip_range"
+                    invisible="not is_outside_trip_range"
+                >
+                    The travel dates of this meal allowance are not within the
+                    date range of its trip
+                    (<field
+                    name="trip_start_date"
+                    class="oe_inline"
+                    readonly="1"
+                /> - <field name="trip_end_date" class="oe_inline" readonly="1" />).
+                </div>
+            </xpath>
         </field>
     </record>
 </odoo>

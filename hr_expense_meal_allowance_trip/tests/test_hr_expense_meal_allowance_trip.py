@@ -369,3 +369,56 @@ class TestHrExpenseMealAllowanceTrip(TransactionCase):
         vals = taxi._prepare_trip_create_vals(self.employee_de, taxi)
         self.assertEqual(vals["start_date"], date(2024, 7, 5))
         self.assertNotIn("partner_id", vals)
+
+    # Warning when the travel dates are outside the trip
+
+    def test_inside_trip_range_no_warning(self):
+        meal = self._create_meal_allowance(
+            datetime(2024, 6, 1, 8, 0),
+            datetime(2024, 6, 3, 18, 0),
+            trip_id=self.trip_de.id,
+        )
+        self.assertFalse(meal.is_outside_trip_range)
+
+    def test_travel_begin_before_trip_warns(self):
+        meal = self._create_meal_allowance(
+            datetime(2024, 5, 31, 8, 0),
+            datetime(2024, 6, 3, 18, 0),
+            trip_id=self.trip_de.id,
+        )
+        self.assertTrue(meal.is_outside_trip_range)
+
+    def test_travel_end_after_trip_warns(self):
+        meal = self._create_meal_allowance(
+            datetime(2024, 6, 1, 8, 0),
+            datetime(2024, 6, 3, 19, 0),
+            trip_id=self.trip_de.id,
+        )
+        self.assertTrue(meal.is_outside_trip_range)
+
+    def test_trip_date_change_updates_warning(self):
+        meal = self._create_meal_allowance(
+            datetime(2024, 6, 1, 8, 0),
+            datetime(2024, 6, 3, 18, 0),
+            trip_id=self.trip_de.id,
+        )
+        self.trip_de.end_date = datetime(2024, 6, 2, 18, 0)
+        self.assertTrue(meal.is_outside_trip_range)
+
+    def test_no_warning_without_trip_or_for_regular_expense(self):
+        meal = self._create_meal_allowance(
+            datetime(2024, 5, 31, 8, 0), datetime(2024, 6, 3, 18, 0)
+        )
+        self.assertFalse(meal.is_outside_trip_range)
+        taxi = self._create_expense(
+            self.taxi_product, date=date(2024, 7, 5), trip_id=self.trip_de.id
+        )
+        self.assertFalse(taxi.is_outside_trip_range)
+
+    def test_warning_updates_in_form(self):
+        with Form(self.env["hr.expense"]) as form:
+            form.product_id = self.meal_allowance_product
+            form.trip_id = self.trip_de
+            self.assertFalse(form.is_outside_trip_range)
+            form.travel_begin = datetime(2024, 5, 31, 8, 0)
+            self.assertTrue(form.is_outside_trip_range)
