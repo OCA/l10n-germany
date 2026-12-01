@@ -32,6 +32,7 @@ msgid "(object.name)"
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -40,12 +41,14 @@ msgid "... an Abnehmer mit USt-ID (41)"
 msgstr "... an Abnehmer mit USt-ID (41)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #, python-format
 msgid "... neue Fahrzeuge an Abnehmer ohne UST-ID (44)"
 msgstr "... neue Fahrzeuge an Abnehmer ohne UST-ID (44)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
 #, python-format
@@ -53,6 +56,7 @@ msgid "... neuer Fahrzeuge an Abnehmer ohne UST-ID (44)"
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -61,6 +65,7 @@ msgid "... neuer Fahrzeuge außerh. eines Unternehmens § 2a UStG (49)"
 msgstr "... neuer Fahrzeuge außerh. eines Unternehmens § 2a UStG (49)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -73,6 +78,7 @@ msgstr ""
 "allg. Steuersatz (94 / 96)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -81,6 +87,7 @@ msgid "... zu anderen Steuersätzen (35 / 36)"
 msgstr "... zu anderen Steuersätzen (35 / 36)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -89,6 +96,7 @@ msgid "... zu anderen Steuersätzen (95 / 98)"
 msgstr "... zu anderen Steuersätzen (95 / 98)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -97,6 +105,7 @@ msgid "... zum Steuersatz v. 7% (93)"
 msgstr "... zum Steuersatz v. 7% (93)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -105,6 +114,7 @@ msgid "... zum Steuersatz von 19 % (81)"
 msgstr "... zum Steuersatz von 19 % (81)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -113,35 +123,7 @@ msgid "... zum Steuersatz von 7% (86)"
 msgstr "... zum Steuersatz von 7% (86)"
 
 #. module: l10n_de_tax_statement
-#: model:ir.model.fields.selection,name:l10n_de_tax_statement.selection__l10n_de_tax_statement__version__2018
-msgid "2018"
-msgstr ""
-
-#. module: l10n_de_tax_statement
-#: model:ir.model.fields.selection,name:l10n_de_tax_statement.selection__l10n_de_tax_statement__version__2019
-msgid "2019/2020"
-msgstr ""
-
-#. module: l10n_de_tax_statement
-#: model:ir.model.fields.selection,name:l10n_de_tax_statement.selection__l10n_de_tax_statement__version__2021
-msgid "2021/2022"
-msgstr ""
-
-#. module: l10n_de_tax_statement
-#: model_terms:ir.ui.view,arch_db:l10n_de_tax_statement.view_l10n_de_tax_report_form
-msgid ""
-"<i class=\"fa fa-long-arrow-right mx-2\" aria-label=\"Arrow icon\" title="
-"\"Arrow\"/>"
-msgstr ""
-
-#. module: l10n_de_tax_statement
-#: model_terms:ir.ui.view,arch_db:l10n_de_tax_statement.res_config_settings_view_form
-msgid ""
-"<span class=\"fa fa-lg fa-building-o\" title=\"Values set here are company-"
-"specific.\" groups=\"base.group_multi_company\"/>"
-msgstr ""
-
-#. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -150,6 +132,7 @@ msgid "Abziehbare Vorsteuerbeträge"
 msgstr "Abziehbare Vorsteuerbeträge"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -192,6 +175,7 @@ msgid "Add Invoice"
 msgstr "Rechnung hinzufügen"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #, python-format
 msgid ""
@@ -202,6 +186,7 @@ msgstr ""
 "u. 5 Buchst. a UStG (52 / 53)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
 #, python-format
@@ -209,6 +194,7 @@ msgid "Andere Leistungen gem. § 13b Abs. 2 Nr. 1, 2,4 b. 11 UStG (84 / 85)"
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #, python-format
 msgid ""
@@ -219,6 +205,7 @@ msgstr ""
 "(84 / 85)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -227,6 +214,7 @@ msgid "Andere Steuerbeträge"
 msgstr "Andere Steuerbeträge"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -246,6 +234,7 @@ msgid "Base"
 msgstr "Bemessungsgrundlage"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -335,13 +324,9 @@ msgid "Date update"
 msgstr "Aktualisiert am"
 
 #. module: l10n_de_tax_statement
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_account_move__display_name
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__display_name
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement_config__display_name
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement_line__display_name
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_res_company__display_name
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr "Anzeigename"
 
@@ -356,6 +341,7 @@ msgid "Entry Lines"
 msgstr "Buchungszeilen"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -364,6 +350,7 @@ msgid "Entst. Einfuhrumsatzst. g. § 15 Abs. 1 S. 1 Nr. 2 UStG (62)"
 msgstr "Entst. Einfuhrumsatzst. g. § 15 Abs. 1 S. 1 Nr. 2 UStG (62)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -372,6 +359,7 @@ msgid "Ergänzende Angaben zu Umsätzen"
 msgstr "Ergänzende Angaben zu Umsätzen"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #, python-format
@@ -391,11 +379,6 @@ msgstr "Abschließen"
 #. module: l10n_de_tax_statement
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__message_follower_ids
 msgid "Followers"
-msgstr ""
-
-#. module: l10n_de_tax_statement
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__message_channel_ids
-msgid "Followers (Channels)"
 msgstr ""
 
 #. module: l10n_de_tax_statement
@@ -450,13 +433,14 @@ msgid "German Vat Statement Line"
 msgstr "Deutsche UstVA Einzelpositionsaufstellung"
 
 #. module: l10n_de_tax_statement
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_account_move__id
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_account_move_line__id
+#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: l10n_de_tax_statement
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__id
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement_config__id
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement_line__id
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_res_company__id
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_res_config_settings__id
 msgid "ID"
 msgstr "ID"
 
@@ -472,13 +456,11 @@ msgstr ""
 
 #. module: l10n_de_tax_statement
 #: model:ir.model.fields,help:l10n_de_tax_statement.field_l10n_de_tax_statement__message_needaction
-#: model:ir.model.fields,help:l10n_de_tax_statement.field_l10n_de_tax_statement__message_unread
 msgid "If checked, new messages require your attention."
 msgstr ""
 
 #. module: l10n_de_tax_statement
 #: model:ir.model.fields,help:l10n_de_tax_statement.field_l10n_de_tax_statement__message_has_error
-#: model:ir.model.fields,help:l10n_de_tax_statement.field_l10n_de_tax_statement__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
 
@@ -498,6 +480,7 @@ msgstr ""
 "Auswertung zurückzusetzen. Möchten Sie bestätigen und fortfahren ?"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -529,12 +512,14 @@ msgid "Include in VAT Statement"
 msgstr "Zur UstVA hinzufügen"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
 #, python-format
 msgid "Innergemeinschaftliche Erwerbe "
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #, python-format
@@ -574,17 +559,6 @@ msgid "Journal Item"
 msgstr "Buchungszeile"
 
 #. module: l10n_de_tax_statement
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_account_move____last_update
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_account_move_line____last_update
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement____last_update
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement_config____last_update
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement_line____last_update
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_res_company____last_update
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_res_config_settings____last_update
-msgid "Last Modified on"
-msgstr "Geändert am"
-
-#. module: l10n_de_tax_statement
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__write_uid
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement_config__write_uid
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement_line__write_uid
@@ -599,6 +573,7 @@ msgid "Last Updated on"
 msgstr "Aktualisiert am"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -607,6 +582,7 @@ msgid "Leistungsempfänger als Steuerschuldner (§ 13b UStG)"
 msgstr "Leistungsempfänger als Steuerschuldner (§13b UStG)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -615,6 +591,7 @@ msgid "Lief. u. sonst. Leistg. einschl. unentg. Wertabg."
 msgstr "Lief. u. sonst. Leistg. einschl. unentg. Wertabg."
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -627,6 +604,7 @@ msgstr ""
 "Abs. 2 UStG (42)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -639,6 +617,7 @@ msgstr ""
 "(77)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #, python-format
 msgid ""
@@ -649,6 +628,7 @@ msgstr ""
 "g. § 13b Abs. 2 Nr. 2 u. 3 (73 / 74)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #, python-format
 msgid ""
@@ -657,6 +637,7 @@ msgid ""
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #, python-format
 msgid ""
@@ -670,11 +651,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__line_ids
 msgid "Lines"
 msgstr "Positionen"
-
-#. module: l10n_de_tax_statement
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__message_main_attachment_id
-msgid "Main Attachment"
-msgstr ""
 
 #. module: l10n_de_tax_statement
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__message_has_error
@@ -712,6 +688,7 @@ msgid "Next Activity Type"
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -731,17 +708,12 @@ msgstr ""
 
 #. module: l10n_de_tax_statement
 #: model:ir.model.fields,help:l10n_de_tax_statement.field_l10n_de_tax_statement__message_needaction_counter
-msgid "Number of messages which requires an action"
+msgid "Number of messages requiring action"
 msgstr ""
 
 #. module: l10n_de_tax_statement
 #: model:ir.model.fields,help:l10n_de_tax_statement.field_l10n_de_tax_statement__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
-
-#. module: l10n_de_tax_statement
-#: model:ir.model.fields,help:l10n_de_tax_statement.field_l10n_de_tax_statement__message_unread_counter
-msgid "Number of unread messages"
 msgstr ""
 
 #. module: l10n_de_tax_statement
@@ -761,9 +733,11 @@ msgstr "Versendet"
 
 #. module: l10n_de_tax_statement
 #: model_terms:ir.ui.view,arch_db:l10n_de_tax_statement.view_l10n_de_tax_report_form
-msgid "Press the Update button in order to recompute the statement lines!"
+msgid ""
+"Press the <span class=\"text-uppercase\"><i class=\"fa fa-repeat\"/>\n"
+"                                     Update</span> button in order to "
+"recompute the statement lines!"
 msgstr ""
-"Klicken Sie auf Aktualisieren, um die UstVA Auswertung neu zu berechnen!"
 
 #. module: l10n_de_tax_statement
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_account_move_line__l10n_de_tax_statement_id
@@ -783,11 +757,6 @@ msgstr "Zurücksetzen"
 #. module: l10n_de_tax_statement
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__activity_user_id
 msgid "Responsible User"
-msgstr ""
-
-#. module: l10n_de_tax_statement
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__message_has_sms_error
-msgid "SMS Delivery error"
 msgstr ""
 
 #. module: l10n_de_tax_statement
@@ -811,18 +780,20 @@ msgid ""
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
 #, python-format
 msgid ""
-"Steuer inf. Wechsels d. Besteuerungsf. sow. Nachst. a. verst. Anzahlungen u."
-"a. wg. Steuersatzänd. (65)"
+"Steuer inf. Wechsels d. Besteuerungsf. sow. Nachst. a. verst. Anzahlungen "
+"u.a. wg. Steuersatzänd. (65)"
 msgstr ""
-"Steuer inf. Wechsels d. Besteuerungsf. sow. Nachst. a. verst. Anzahlungen u."
-"a. wg. Steuersatzänd. (65)"
+"Steuer inf. Wechsels d. Besteuerungsf. sow. Nachst. a. verst. Anzahlungen "
+"u.a. wg. Steuersatzänd. (65)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -832,6 +803,7 @@ msgstr ""
 "Steuerfr. Umsätze mit Vorsteuerabz. innerg. Lieferungen (§4 Nr. 1b) ..."
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -842,12 +814,14 @@ msgstr ""
 "Steuerfreie Umsätze ohne Vorsteuerabzug Umsätze n. § 4 Nr. 8 bis 28 UStG (48)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
 #, python-format
 msgid "Steuerfreie innergemeinschaftliche Erwerbe"
 msgstr "Steuerfreie innergemeinschaftliche Erwerbe"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #, python-format
 msgid ""
@@ -858,6 +832,7 @@ msgstr ""
 "i.V.m. Abs. 2 Nr. 10 UStG (68)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -870,6 +845,7 @@ msgstr ""
 "13b Abs. 1 UStG (46 / 47)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -880,6 +856,7 @@ msgstr ""
 "Steuerpflichtige Umsätze (Lief. u. sonst. Leistg. einschl. unentg. Wertabg.)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1127,6 +1104,7 @@ msgid "Tag 98 Tax"
 msgstr "Kennzahl 98 Steuer"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement.py:0
 #, python-format
 msgid ""
@@ -1150,6 +1128,7 @@ msgid "Tax Statement lines"
 msgstr "Steuerpositionen"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement.py:0
 #, python-format
 msgid ""
@@ -1168,6 +1147,7 @@ msgid "Type of the exception activity on record."
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1176,6 +1156,7 @@ msgid "Umsatzsteuer"
 msgstr "Umsatzsteuer"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1184,6 +1165,7 @@ msgid "Umsatzsteuer-Vorauszahlung"
 msgstr "Umsatzsteuer-Vorauszahlung"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1194,19 +1176,10 @@ msgstr ""
 "Umsätze nach § 24 UStG, z.B. Sägewerke, Getränke u. alk. Flüssigk. (76 / 80)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
 #, python-format
 msgid "Umsätze, die unter das GrEStG fallen gem. § 13b Abs. 2 Nr. 3 (73 / 74)"
-msgstr ""
-
-#. module: l10n_de_tax_statement
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__message_unread
-msgid "Unread Messages"
-msgstr ""
-
-#. module: l10n_de_tax_statement
-#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__message_unread_counter
-msgid "Unread Messages Counter"
 msgstr ""
 
 #. module: l10n_de_tax_statement
@@ -1241,11 +1214,17 @@ msgid "Utility field to express amount currency"
 msgstr "Hilfsfeld, welches die Betragswährung ausweist"
 
 #. module: l10n_de_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_de_tax_statement.res_config_settings_view_form
+msgid "Values set here are company-specific."
+msgstr ""
+
+#. module: l10n_de_tax_statement
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__tax_total
 msgid "Verbl. Ust.-Vorauszahlung"
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1269,6 +1248,7 @@ msgid "View tax lines"
 msgstr "Steuerbeträge anzeigen"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1281,6 +1261,7 @@ msgstr ""
 "UStG sow. v. Kleinunt. i.S. d. § 19 Abs. 1 i.V.m. § 15a Abs. 4a UStG (59)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1293,6 +1274,7 @@ msgstr ""
 "1 Nr. 3 UStG (61)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1305,6 +1287,7 @@ msgstr ""
 "Nr. 4 UStG (67)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1319,6 +1302,7 @@ msgstr ""
 "a. innerg. Dreiecksgesch. g. § 25b A. 5 UStG (66)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1341,6 +1325,7 @@ msgid "Website communication history"
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1353,6 +1338,7 @@ msgstr ""
 "§ 4 Nr. 2-7 UStG (43)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement.py:0
 #, python-format
 msgid ""
@@ -1362,6 +1348,7 @@ msgstr ""
 "Zunächst sollten Sie auf Entwurf zurücksetzen."
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement.py:0
 #, python-format
 msgid "You cannot delete a statement set as final!"
@@ -1370,6 +1357,7 @@ msgstr ""
 "gelöscht werden!"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_line.py:0
 #, python-format
 msgid ""
@@ -1380,12 +1368,14 @@ msgstr ""
 "werden! Die Voranmeldung sollte zuerst auf Entwurf zurückgesetzt werden."
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_line.py:0
 #, python-format
 msgid "You cannot delete lines of a statement set as final!"
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement.py:0
 #, python-format
 msgid "You cannot modify a posted statement!"
@@ -1393,6 +1383,7 @@ msgstr ""
 "Eine gesendete Umsatzsteuervoranmeldung kann nicht mehr modifiziert werden!"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement.py:0
 #, python-format
 msgid ""
@@ -1402,6 +1393,7 @@ msgstr ""
 "Zuerst sollten Sie die Ust.-Voranmeldung zurücksetzen."
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement.py:0
 #, python-format
 msgid "You cannot modify a statement set as final!"
@@ -1409,6 +1401,7 @@ msgstr ""
 "Eine gesendete Umsatzsteuervoranmeldung kann nicht mehr abgeändert werden!"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement.py:0
 #, python-format
 msgid ""
@@ -1427,12 +1420,14 @@ msgid "statement"
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
 #, python-format
 msgid "von best. Gegenst. u. Anlagegold §§ 4b u. 25c UStG (91)"
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1441,6 +1436,7 @@ msgid "Übrige n. steuerb. Umsätze, Leistungsort ist nicht im Inland (45)"
 msgstr "Übrige n. steuerb. Umsätze, Leistungsort ist nicht im Inland (45)"
 
 #. module: l10n_de_tax_statement
+#. odoo-python
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2018.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2019.py:0
 #: code:addons/l10n_de_tax_statement/models/l10n_de_tax_statement_2021.py:0
@@ -1451,3 +1447,10 @@ msgid ""
 msgstr ""
 "Übrige steuerpfl. Umsätze f.d.d. Lstg.empf. d. Steuer n. § 13b Abs. 5 UStG "
 "schuldet (60)"
+
+#~ msgid "Last Modified on"
+#~ msgstr "Geändert am"
+
+#~ msgid "Press the Update button in order to recompute the statement lines!"
+#~ msgstr ""
+#~ "Klicken Sie auf Aktualisieren, um die UstVA Auswertung neu zu berechnen!"
