@@ -22,30 +22,22 @@ msgstr ""
 
 #. module: datev_export_xml
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.res_config_settings_view_form
-msgid ""
-"<span class=\"o_form_label\">Customer Order Reference</span>\n"
-"                        <span class=\"fa fa-lg fa-building-o\" title=\"Values set here are company-specific.\" aria-label=\"Values set here are company-specific.\" groups=\"base.group_multi_company\"/>"
+msgid "<span class=\"o_form_label\">Customer Order Reference</span>"
 msgstr ""
 
 #. module: datev_export_xml
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.res_config_settings_view_form
-msgid ""
-"<span class=\"o_form_label\">Default Period</span>\n"
-"                        <span class=\"fa fa-lg fa-building-o\" title=\"Values set here are company-specific.\" aria-label=\"Values set here are company-specific.\" groups=\"base.group_multi_company\"/>"
+msgid "<span class=\"o_form_label\">Default Period</span>"
 msgstr ""
 
 #. module: datev_export_xml
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.res_config_settings_view_form
-msgid ""
-"<span class=\"o_form_label\">Export State</span>\n"
-"                        <span class=\"fa fa-lg fa-building-o\" title=\"Values set here are company-specific.\" aria-label=\"Values set here are company-specific.\" groups=\"base.group_multi_company\"/>"
+msgid "<span class=\"o_form_label\">Export State</span>"
 msgstr ""
 
 #. module: datev_export_xml
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.res_config_settings_view_form
-msgid ""
-"<span class=\"o_form_label\">Vendor Order Reference</span>\n"
-"                        <span class=\"fa fa-lg fa-building-o\" title=\"Values set here are company-specific.\" aria-label=\"Values set here are company-specific.\" groups=\"base.group_multi_company\"/>"
+msgid "<span class=\"o_form_label\">Vendor Order Reference</span>"
 msgstr ""
 
 #. module: datev_export_xml
@@ -903,6 +895,11 @@ msgstr ""
 #. module: datev_export_xml
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.view_datev_export_form
 msgid "Validate"
+msgstr ""
+
+#. module: datev_export_xml
+#: model_terms:ir.ui.view,arch_db:datev_export_xml.res_config_settings_view_form
+msgid "Values set here are company-specific."
 msgstr ""
 
 #. module: datev_export_xml
