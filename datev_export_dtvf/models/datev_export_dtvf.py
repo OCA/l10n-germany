@@ -3,6 +3,7 @@
 import base64
 import io
 import string
+import uuid
 import zipfile
 
 from odoo import api, exceptions, fields, models
@@ -256,6 +257,7 @@ class DatevExportDtvfExport(models.Model):
                 )[:1].name
                 or move.name,
                 "Belegfeld 2": move_line2.name,
+                "Beleglink": self._get_beleglink(move),
                 "KOST1 - Kostenstelle": move_line.analytic_line_ids[:1].account_id.code
                 or move_line.analytic_line_ids[:1].account_id.name
                 or move_line2.analytic_line_ids[:1].account_id.code
@@ -282,6 +284,17 @@ class DatevExportDtvfExport(models.Model):
                     }
                 )
             yield data
+
+    def _get_beleglink(self, move):
+        """Link to the move's document in DATEV, for moves with an attachment"""
+        if not move.message_main_attachment_id:
+            return ""
+        return f'BEDI "{self._get_document_guid(move)}"'
+
+    def _get_document_guid(self, move):
+        """GUID of the move's document, the same as l10n_de_reports uses"""
+        dbuuid = self.env["ir.config_parameter"].sudo().get_param("database.uuid")
+        return str(uuid.uuid5(uuid.UUID(dbuuid), str(move.id)))
 
     def _get_data_partner(self, partner):
         data = {
