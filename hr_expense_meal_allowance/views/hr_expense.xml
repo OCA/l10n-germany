@@ -5,6 +5,22 @@
         <field name="model">hr.expense</field>
         <field name="inherit_id" ref="hr_expense.hr_expense_view_form" />
         <field name="arch" type="xml">
+            <div name="warning_duplicate_receipt_expense" position="after">
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    name="warning_overlapping_meal_allowance"
+                    invisible="not overlapping_meal_allowance_ids"
+                >
+                    The travel period overlaps with
+                    <a
+                    type="object"
+                    name="action_show_overlapping_meal_allowances"
+                >another meal allowance</a>
+                    of this employee.
+                    <field name="overlapping_meal_allowance_ids" invisible="1" />
+                </div>
+            </div>
             <xpath expr="//field[@name='description']/.." position="before">
                 <notebook invisible="not is_meal_allowance">
                     <page name="travel_info" string="Travel Information">

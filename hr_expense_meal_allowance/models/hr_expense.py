@@ -28,6 +28,12 @@ class HrExpense(models.Model):
         "hr.expense.meal.allowance", "hr_expense_id", string="Included Meals"
     )
     is_meal_allowance = fields.Boolean(compute="_compute_meal_allowance_tag")
+    overlapping_meal_allowance_ids = fields.Many2many(
+        "hr.expense",
+        compute="_compute_overlapping_meal_allowance_ids",
+        help="Other meal allowances of the same employee whose travel period "
+        "overlaps with the travel period of this expense.",
+    )  # Used to trigger a warning
 
     @api.onchange("product_id")
     def _compute_meal_allowance_tag(self):
@@ -53,6 +59,44 @@ class HrExpense(models.Model):
         return super(
             HrExpense, self.filtered(lambda expense: not expense.is_meal_allowance)
         )._check_non_zero()
+
+    @api.depends(
+        "employee_id", "travel_begin", "travel_end", "product_id", "meal_allowance_ids"
+    )
+    def _compute_overlapping_meal_allowance_ids(self):
+        """Find other meal allowances of the employee in the same travel period.
+
+        Two travel periods overlap when one begins before the other ends.
+        Refused expenses are ignored, they are not paid out.
+        """
+        for record in self:
+            if not (
+                record.is_meal_allowance
+                and record.employee_id
+                and record.travel_begin
+                and record.travel_end
+            ):
+                record.overlapping_meal_allowance_ids = False
+                continue
+            domain = [
+                ("employee_id", "=", record.employee_id.id),
+                ("state", "!=", "refused"),
+                ("travel_begin", "<", record.travel_end),
+                ("travel_end", ">", record.travel_begin),
+            ]
+            if record._origin.id:
+                domain.append(("id", "!=", record._origin.id))
+            record.overlapping_meal_allowance_ids = self.search(domain).filtered(
+                "is_meal_allowance"
+            )
+
+    def action_show_overlapping_meal_allowances(self):
+        self.ensure_one()
+        return self.overlapping_meal_allowance_ids._get_records_action(
+            name=self.env._(
+                "Meal allowances overlapping with %(expense)s", expense=self.name
+            ),
+        )
 
     @api.constrains("travel_begin", "travel_end")
     def _check_travel_dates(self):

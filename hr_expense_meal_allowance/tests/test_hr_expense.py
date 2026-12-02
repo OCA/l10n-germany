@@ -649,3 +649,78 @@ class HrExpense(BaseCommon):
             ValidationError, "Only draft expenses can have a total of 0."
         ):
             expense.action_submit()
+
+    def _create_meal_allowance(self, begin, end, employee=None, product=None):
+        def to_utc(value):
+            return (
+                self.employee_tz.localize(value)
+                .astimezone(pytz.utc)
+                .replace(tzinfo=None)
+            )
+
+        return self.env["hr.expense"].create(
+            {
+                "name": "Meal allowance",
+                "product_id": (product or self.product).id,
+                "employee_id": (employee or self.employee).id,
+                "travel_begin": to_utc(begin),
+                "travel_end": to_utc(end),
+                "company_id": self.company.id,
+            }
+        )
+
+    def test_overlapping_meal_allowance(self):
+        """Overlapping travel periods of one employee are detected both ways."""
+        first = self._create_meal_allowance(
+            datetime(2023, 10, 30, 8, 0), datetime(2023, 11, 1, 18, 0)
+        )
+        second = self._create_meal_allowance(
+            datetime(2023, 11, 1, 12, 0), datetime(2023, 11, 2, 18, 0)
+        )
+        self.assertEqual(first.overlapping_meal_allowance_ids, second)
+        self.assertEqual(second.overlapping_meal_allowance_ids, first)
+
+        action = second.action_show_overlapping_meal_allowances()
+        self.assertEqual(action["res_model"], "hr.expense")
+        self.assertEqual(action["res_id"], first.id)
+
+    def test_overlapping_meal_allowance_adjacent_periods(self):
+        """A trip starting when the previous one ends is no overlap."""
+        first = self._create_meal_allowance(
+            datetime(2023, 10, 30, 8, 0), datetime(2023, 11, 1, 0, 0)
+        )
+        second = self._create_meal_allowance(
+            datetime(2023, 11, 1, 0, 0), datetime(2023, 11, 2, 18, 0)
+        )
+        self.assertFalse(first.overlapping_meal_allowance_ids)
+        self.assertFalse(second.overlapping_meal_allowance_ids)
+
+    def test_overlapping_meal_allowance_other_employee_or_refused(self):
+        """Other employees' and refused meal allowances are ignored."""
+        other_employee = (
+            self.env["hr.employee"].sudo().create({"name": "Other Employee"})
+        )
+        begin, end = datetime(2023, 10, 30, 8, 0), datetime(2023, 11, 1, 18, 0)
+        expense = self._create_meal_allowance(begin, end)
+        self._create_meal_allowance(begin, end, employee=other_employee)
+        refused = self._create_meal_allowance(begin, end)
+        self.assertEqual(expense.overlapping_meal_allowance_ids, refused)
+
+        refused.action_submit()
+        refused._do_refuse("Duplicate")
+        self.assertEqual(refused.state, "refused")
+        expense.invalidate_recordset(["overlapping_meal_allowance_ids"])
+        self.assertFalse(expense.overlapping_meal_allowance_ids)
+
+    def test_overlapping_meal_allowance_in_form(self):
+        """The warning is computed for an unsaved expense in the form."""
+        existing = self._create_meal_allowance(
+            datetime(2023, 10, 30, 8, 0), datetime(2023, 11, 1, 18, 0)
+        )
+        with Form(self.env["hr.expense"]) as form:
+            form.name = "New meal allowance"
+            form.product_id = self.product
+            form.employee_id = self.employee
+            form.travel_begin = datetime(2023, 10, 31, 8, 0)
+            form.travel_end = datetime(2023, 11, 3, 8, 0)
+            self.assertEqual(form.overlapping_meal_allowance_ids[:], existing)
