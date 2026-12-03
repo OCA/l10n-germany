@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 glueckkanja AG
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl-3.0.html). -->
+<odoo>
+    <record id="hr_trip_view_form" model="ir.ui.view">
+        <field name="name">hr.trip.view.form.meal.allowance</field>
+        <field name="model">hr.trip</field>
+        <field name="inherit_id" ref="hr_expense_trip.hr_trip_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button
+                    name="action_create_meal_allowance"
+                    type="object"
+                    string="Create Meal Allowance"
+                    class="btn-secondary"
+                    invisible="not is_meal_allowance_available or state == 'done'"
+                />
+            </xpath>
+            <xpath expr="//field[@name='can_create_bill']" position="after">
+                <field name="is_meal_allowance_available" invisible="1" />
+            </xpath>
+        </field>
+    </record>
+    <record id="hr_expense_view_form_trip" model="ir.ui.view">
+        <field name="name">hr.expense.view.form.trip</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense_trip.hr_expense_view_form_trip" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='trip_id']" position="attributes">
+                <attribute
+                    name="context"
+                >{'search_default_open_trips': 1, 'default_employee_id': employee_id, 'default_name': name, 'default_partner_id': customer_id, 'default_start_date': travel_begin, 'default_end_date': travel_end}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet" position="before">
+                <field name="is_outside_trip_range" invisible="1" />
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    name="warning_outside_trip_range"
+                    invisible="not is_outside_trip_range"
+                >
+                    The travel dates of this meal allowance are not within the
+                    date range of its trip
+                    (<field
+                    name="trip_start_date"
+                    class="oe_inline"
+                    readonly="1"
+                /> - <field name="trip_end_date" class="oe_inline" readonly="1" />).
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
