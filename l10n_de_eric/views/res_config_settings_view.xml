@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block name="default_taxes_setting_container" position="after">
+                <block title="ELSTER" name="l10n_de_eric_setting_container">
+                    <setting
+                        id="l10n_de_eric_hersteller_id"
+                        help="The HerstellerID ELSTER assigned to the manufacturer of the software: ELSTER requires it in every transmission with ERiC."
+                    >
+                        <field name="l10n_de_eric_hersteller_id" />
+                    </setting>
+                    <setting
+                        id="l10n_de_eric_test"
+                        help="Send the declarations as test cases: ELSTER deletes them right after their receipt, they aren't declared."
+                    >
+                        <field name="l10n_de_eric_test" />
+                    </setting>
+                    <setting
+                        id="l10n_de_eric_store_certificate"
+                        help="Keep the certificate file of Mein ELSTER and its PIN in the database, only administrators can read them. A declaration is then sent right away."
+                    >
+                        <field name="l10n_de_eric_store_certificate" />
+                        <div
+                            class="content-group mt16"
+                            invisible="not l10n_de_eric_store_certificate"
+                        >
+                            <field
+                                name="l10n_de_eric_certificate"
+                                filename="l10n_de_eric_certificate_name"
+                            />
+                            <field name="l10n_de_eric_certificate_name" invisible="1" />
+                            <div class="mt8">
+                                <label for="l10n_de_eric_pin" class="me-2" />
+                                <field name="l10n_de_eric_pin" password="True" />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="l10n_de_eric_privacy_notice"
+                        string="Privacy Information"
+                        help="The license of ERiC requires every user to read it before sending with ERiC, again after an update of ERiC with another license. The first transmission asks for it as well."
+                    >
+                        <div
+                            class="text-warning"
+                            invisible="l10n_de_eric_license_found or not l10n_de_eric_use"
+                        >
+                        The license of ERiC isn't found on the server, see the configuration of this module.
+                    </div>
+                        <field
+                            name="l10n_de_eric_privacy_notice"
+                            nolabel="1"
+                            class="text-muted"
+                        />
+                        <div class="mt8">
+                            <a
+                                href="/l10n_de_eric/license"
+                                target="_blank"
+                                invisible="not l10n_de_eric_license_found"
+                            >
+                            General information of the tax administration on Articles 12 to 14 GDPR (Annex 2 of the license of ERiC)
+                        </a>
+                        </div>
+                        <div class="mt8 text-muted">
+                        ERiC writes log files (eric.log) on the Odoo server, which may contain personal data of the declarations. They stay there and are only passed on, e.g. to the tax administration for support, with your explicit permission.
+                    </div>
+                        <div class="mt8 text-muted">
+                        Back up your data regularly, e.g. the Odoo database with the declarations and their transmission protocols.
+                    </div>
+                        <div class="mt8">
+                            <span invisible="not l10n_de_eric_privacy_notice_date">
+                            Confirmed by you on
+                            <field
+                                name="l10n_de_eric_privacy_notice_date"
+                                class="oe_inline"
+                            />
+                        </span>
+                            <field name="l10n_de_eric_license_found" invisible="1" />
+                            <field name="l10n_de_eric_use" invisible="1" />
+                            <button
+                                name="action_l10n_de_eric_confirm_privacy_notice"
+                                type="object"
+                                string="I have read the privacy information"
+                                class="btn-link px-0"
+                                icon="oi-arrow-right"
+                                invisible="l10n_de_eric_privacy_notice_date or not l10n_de_eric_license_found"
+                            />
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

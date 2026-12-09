@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="l10n_de_eric_send_view_form" model="ir.ui.view">
+        <field name="model">l10n.de.eric.send</field>
+        <field name="arch" type="xml">
+            <form string="Send to ELSTER">
+                <div class="alert alert-info" role="alert" invisible="not is_test">
+                    Test transmission: ELSTER deletes the declaration right after
+                    its receipt, it isn't declared.
+                </div>
+                <group>
+                    <field name="record_name" />
+                    <field name="declaration" />
+                    <field name="is_test" invisible="1" />
+                    <field name="is_stored" invisible="1" />
+                    <field
+                        name="certificate"
+                        filename="certificate_name"
+                        required="not is_stored"
+                        invisible="is_stored"
+                    />
+                    <field name="certificate_name" invisible="1" />
+                    <field
+                        name="pin"
+                        password="True"
+                        required="not is_stored"
+                        invisible="is_stored"
+                    />
+                </group>
+                <field name="privacy_notice_confirmed" invisible="1" />
+                <div invisible="privacy_notice_confirmed">
+                    <separator string="Privacy Information" />
+                    <field name="privacy_notice" nolabel="1" />
+                    <div class="mt8">
+                        <a href="/l10n_de_eric/license" target="_blank">
+                            General information of the tax administration on Articles 12 to 14 GDPR (Annex 2 of the license of ERiC)
+                        </a>
+                    </div>
+                    <div class="mt8 text-muted">
+                        ERiC writes log files (eric.log) on the Odoo server, which may contain personal data of the declarations. They stay there and are only passed on, e.g. to the tax administration for support, with your explicit permission.
+                    </div>
+                    <div class="mt8 text-muted">
+                        Back up your data regularly, e.g. the Odoo database with the declarations and their transmission protocols.
+                    </div>
+                    <group>
+                        <field name="privacy_notice_read" />
+                    </group>
+                </div>
+                <footer>
+                    <!-- saving sends, see create() -->
+                    <button
+                        string="Send"
+                        special="save"
+                        class="btn-primary"
+                        invisible="not privacy_notice_confirmed and not privacy_notice_read"
+                    />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
