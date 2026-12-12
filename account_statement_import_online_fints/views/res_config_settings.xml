@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form">
+        <field name="name">res.config.settings.form (FinTS)</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='bank_cash']" position="inside">
+                <setting
+                    id="fints_product_registration"
+                    string="FinTS"
+                    help="Registration number of the FinTS product, for all FinTS providers"
+                    groups="base.group_system"
+                >
+                    <field name="fints_product_registration" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
