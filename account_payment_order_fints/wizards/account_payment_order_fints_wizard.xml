@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Agent ERP GmbH
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="account_payment_order_fints_wizard_form" model="ir.ui.view">
+        <field name="name">account.payment.order.fints.wizard.form</field>
+        <field name="model">account.payment.order.fints.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="step" invisible="1" />
+                <field name="decoupled" invisible="1" />
+                <field name="pending" invisible="1" />
+                <div invisible="step != 'vop'">
+                    <div class="alert alert-warning" role="alert">
+                        The bank could not confirm the name of every payee.
+                        Check the payees below. If you execute the payments
+                        anyway, the money may reach an account of someone
+                        else, and the banks are not liable for it.
+                    </div>
+                    <field name="vop_result" nolabel="1" />
+                </div>
+                <div invisible="step != 'tan'">
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not pending"
+                    >
+                        The confirmation is still pending, confirm the payments in your banking app first.
+                    </div>
+                    <field name="challenge" nolabel="1" />
+                    <group invisible="decoupled">
+                        <field name="tan" password="True" />
+                    </group>
+                </div>
+                <footer>
+                    <button
+                        name="action_execute"
+                        type="object"
+                        string="Execute Anyway"
+                        class="btn-primary"
+                        invisible="step != 'vop'"
+                    />
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="I Confirmed in the App"
+                        class="btn-primary"
+                        invisible="step != 'tan' or not decoupled"
+                    />
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Confirm"
+                        class="btn-primary"
+                        invisible="step != 'tan' or decoupled"
+                    />
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        class="btn-secondary"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

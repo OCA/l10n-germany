@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record model="ir.ui.view" id="online_bank_statement_pull_wizard_form">
+        <field name="name">online.bank.statement.pull.wizard.form</field>
+        <field name="model">online.bank.statement.pull.wizard</field>
+        <field
+            name="inherit_id"
+            ref="account_statement_import_online.online_bank_statement_pull_wizard_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='main']" position="attributes">
+                <attribute name="invisible">tan_data</attribute>
+            </xpath>
+            <xpath expr="//group[@name='main']" position="after">
+                <field name="tan_data" invisible="1" />
+                <field name="decoupled" invisible="1" />
+                <field name="fints_ask_pin" invisible="1" />
+                <field name="fints_ask_login" invisible="1" />
+                <group invisible="not (fints_ask_pin or fints_ask_login) or tan_data">
+                    <field
+                        name="fints_login"
+                        invisible="not fints_ask_login"
+                        required="fints_ask_login and not tan_data"
+                        help="The login is not stored, it is only used for this pull."
+                    />
+                    <field
+                        invisible="not fints_ask_pin"
+                        name="fints_pin"
+                        password="True"
+                        required="fints_ask_pin and not tan_data"
+                        help="The PIN is not stored, it is only used for this pull."
+                    />
+                </group>
+                <div invisible="not tan_data">
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not pending"
+                    >
+                        The confirmation is still pending, confirm the access in your banking app first.
+                    </div>
+                    <field name="challenge" nolabel="1" />
+                    <field
+                        name="challenge_image"
+                        widget="image"
+                        nolabel="1"
+                        invisible="not challenge_image"
+                    />
+                    <group>
+                        <field name="challenge_hhduc" invisible="not challenge_hhduc" />
+                        <field name="tan" invisible="decoupled" password="True" />
+                    </group>
+                </div>
+            </xpath>
+            <xpath expr="//button[@name='action_pull']" position="attributes">
+                <attribute name="invisible">tan_data</attribute>
+                <attribute
+                    name="context"
+                >{'fints_pin': fints_pin, 'fints_login': fints_login}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_debug']" position="attributes">
+                <attribute name="invisible">tan_data</attribute>
+                <attribute
+                    name="context"
+                >{'fints_pin': fints_pin, 'fints_login': fints_login}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_pull']" position="before">
+                <button
+                    name="action_fints_confirm"
+                    type="object"
+                    string="Confirm"
+                    class="btn-primary"
+                    invisible="not tan_data or decoupled"
+                    context="{'fints_pin': fints_pin, 'fints_login': fints_login}"
+                />
+                <button
+                    name="action_fints_confirm"
+                    type="object"
+                    string="I Confirmed in the App"
+                    class="btn-primary"
+                    invisible="not tan_data or not decoupled"
+                    context="{'fints_pin': fints_pin, 'fints_login': fints_login}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

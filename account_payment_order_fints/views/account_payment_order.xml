@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Agent ERP GmbH
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="account_payment_order_form" model="ir.ui.view">
+        <field name="model">account.payment.order</field>
+        <field
+            name="inherit_id"
+            ref="account_payment_order.account_payment_order_form"
+        />
+        <field name="arch" type="xml">
+            <button name="generated2uploaded" position="before">
+                <field name="fints_provider_id" invisible="1" />
+                <field name="fints_state" invisible="1" />
+                <field name="fints_payment_method_code" invisible="1" />
+                <button
+                    name="action_fints_send"
+                    type="object"
+                    string="Send via FinTS"
+                    class="oe_highlight"
+                    invisible="state != 'generated' or not fints_provider_id or fints_state in ('confirmation', 'done') or fints_payment_method_code != 'sepa_credit_transfer'"
+                    groups="account.group_account_manager"
+                />
+                <button
+                    name="action_fints_reset"
+                    type="object"
+                    string="Reset FinTS"
+                    invisible="state != 'generated' or fints_state not in ('confirmation', 'failed')"
+                    groups="account.group_account_manager"
+                    confirm="Only reset if the payments were not executed: check the online banking first."
+                />
+            </button>
+            <xpath expr="//notebook" position="before">
+                <div
+                    class="alert alert-info"
+                    role="alert"
+                    invisible="fints_state != 'confirmation'"
+                >
+                    The bank waits for the confirmation in the banking app.
+                </div>
+                <div
+                    class="alert alert-danger"
+                    role="alert"
+                    invisible="fints_state != 'failed'"
+                >
+                    <field name="fints_message" />
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

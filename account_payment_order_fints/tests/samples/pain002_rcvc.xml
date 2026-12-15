@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.002.001.10">
+    <CstmrPmtStsRpt>
+        <GrpHdr>
+            <MsgId>ATRUVIA-20261020-090343-622572</MsgId>
+            <CreDtTm>2026-10-20T09:03:43.624+02:00</CreDtTm>
+            <DbtrAgt>
+                <FinInstnId>
+                    <BICFI>GENODEF1HH2</BICFI>
+                </FinInstnId>
+            </DbtrAgt>
+        </GrpHdr>
+        <OrgnlGrpInfAndSts>
+            <OrgnlMsgId>20261020090343-0580f3e0a09b</OrgnlMsgId>
+            <OrgnlMsgNmId>pain.001.001.09</OrgnlMsgNmId>
+            <OrgnlNbOfTxs>1</OrgnlNbOfTxs>
+            <OrgnlCtrlSum>0.01</OrgnlCtrlSum>
+            <GrpSts>RCVC</GrpSts>
+            <StsRsnInf>
+                <AddtlInf>
+                    RCVC Der von Ihnen eingegebene Name des Zahlungsempfängers stimmt mit dem für diese IBAN
+                </AddtlInf>
+                <AddtlInf>RCVC hinterlegten Namen bei der Zahlungsempfängerbank überein.</AddtlInf>
+                <AddtlInf>
+                    RVMC Der von Ihnen eingegebene Name des Zahlungsempfängers stimmt nahezu mit dem für diese IBAN
+                </AddtlInf>
+                <AddtlInf>
+                    RVMC hinterlegten Namen bei der Zahlungsempfängerbank überein. Die Autorisierung der Zahlung
+                </AddtlInf>
+                <AddtlInf>
+                    RVMC kann dazu führen, dass das Geld auf ein Konto überwiesen wird, dessen Inhaber nicht
+                </AddtlInf>
+                <AddtlInf>
+                    RVMC der von Ihnen angegebene Empfänger ist. In diesem Fall haften die Zahlungsdienstleister nicht
+                    für
+                </AddtlInf>
+                <AddtlInf>
+                    RVMC die Folgen der fehlenden Übereinstimmung, insbesondere besteht kein Anspruch auf
+                    Rückerstattung.
+                </AddtlInf>
+                <AddtlInf>
+                    RVNM Der von Ihnen eingegebene Name des Zahlungsempfängers stimmt nicht mit dem für diese IBAN
+                    hinter-
+                </AddtlInf>
+                <AddtlInf>
+                    RVNM legten Namen bei der Zahlungsempfängerbank überein. Bitte prüfen Sie den Empfängernamen. Die
+                    Autori-
+                </AddtlInf>
+                <AddtlInf>
+                    RVNM sierung der Zahlung kann dazu führen, dass das Geld auf ein Konto überwiesen wird, dessen
+                    Inhaber
+                </AddtlInf>
+                <AddtlInf>
+                    RVNM nicht der von Ihnen angegebene Empfänger ist. In diesem Fall haften die Zahlungsdienstleister
+                    nicht
+                </AddtlInf>
+                <AddtlInf>
+                    RVNM für die Folgen der fehlenden Übereinstimmung, insbesondere besteht kein Anspruch auf
+                    Rückerstattung.
+                </AddtlInf>
+                <AddtlInf>
+                    RVNA Der von Ihnen eingegebene Name des Zahlungsempfängers konnte nicht mit dem für diese IBAN
+                    hinter-
+                </AddtlInf>
+                <AddtlInf>
+                    RVNA legten Namen bei der Zahlungsempfängerbank abgeglichen werden (z.B. technischer Fehler). Die
+                    Autori-
+                </AddtlInf>
+                <AddtlInf>
+                    RVNA sierung der Zahlung kann dazu führen, dass das Geld auf ein Konto überwiesen wird, dessen
+                    Inhaber
+                </AddtlInf>
+                <AddtlInf>
+                    RVNA nicht der von Ihnen angegebene Empfänger ist. In diesem Fall haften die Zahlungsdienstleister
+                    nicht
+                </AddtlInf>
+                <AddtlInf>
+                    RVNA für die Folgen der fehlenden Übereinstimmung, insbesondere besteht kein Anspruch auf
+                    Rückerstattung.
+                </AddtlInf>
+            </StsRsnInf>
+            <NbOfTxsPerSts>
+                <DtldNbOfTxs>1</DtldNbOfTxs>
+                <DtldSts>RCVC</DtldSts>
+            </NbOfTxsPerSts>
+            <NbOfTxsPerSts>
+                <DtldNbOfTxs>0</DtldNbOfTxs>
+                <DtldSts>RVMC</DtldSts>
+            </NbOfTxsPerSts>
+            <NbOfTxsPerSts>
+                <DtldNbOfTxs>0</DtldNbOfTxs>
+                <DtldSts>RVNM</DtldSts>
+            </NbOfTxsPerSts>
+            <NbOfTxsPerSts>
+                <DtldNbOfTxs>0</DtldNbOfTxs>
+                <DtldSts>RVNA</DtldSts>
+            </NbOfTxsPerSts>
+        </OrgnlGrpInfAndSts>
+        <OrgnlPmtInfAndSts>
+            <OrgnlPmtInfId>AgentERPGmbH-064aa2bf2950</OrgnlPmtInfId>
+            <OrgnlNbOfTxs>1</OrgnlNbOfTxs>
+            <NbOfTxsPerSts>
+                <DtldNbOfTxs>1</DtldNbOfTxs>
+                <DtldSts>RCVC</DtldSts>
+            </NbOfTxsPerSts>
+            <NbOfTxsPerSts>
+                <DtldNbOfTxs>0</DtldNbOfTxs>
+                <DtldSts>RVMC</DtldSts>
+            </NbOfTxsPerSts>
+            <NbOfTxsPerSts>
+                <DtldNbOfTxs>0</DtldNbOfTxs>
+                <DtldSts>RVNM</DtldSts>
+            </NbOfTxsPerSts>
+            <NbOfTxsPerSts>
+                <DtldNbOfTxs>0</DtldNbOfTxs>
+                <DtldSts>RVNA</DtldSts>
+            </NbOfTxsPerSts>
+            <TxInfAndSts>
+                <OrgnlEndToEndId>NOTPROVIDED</OrgnlEndToEndId>
+                <TxSts>RCVC</TxSts>
+                <OrgnlTxRef>
+                    <Cdtr>
+                        <Pty>
+                            <Nm>Max Mustermann</Nm>
+                        </Pty>
+                    </Cdtr>
+                    <CdtrAcct>
+                        <Id>
+                            <IBAN>DE02120300000000202051</IBAN>
+                        </Id>
+                    </CdtrAcct>
+                </OrgnlTxRef>
+            </TxInfAndSts>
+        </OrgnlPmtInfAndSts>
+    </CstmrPmtStsRpt>
+</Document>
