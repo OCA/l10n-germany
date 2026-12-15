@@ -122,6 +122,10 @@ class AccountPaymentOrder(models.Model):
             errors.append(self.env._("The order was already sent to the bank."))
         if any(payment.currency_id.name != "EUR" for payment in self.payment_ids):
             errors.append(self.env._("Only payments in EUR can be sent via FinTS."))
+        if any(line.local_instrument == "INST" for line in self.payment_line_ids):
+            # Instant transfers need their own orders (HKIPZ/HKIPM), the banks
+            # reject them in a credit transfer (HKCCS/HKCCM)
+            errors.append(self.env._("Instant transfers cannot be sent via FinTS yet."))
         return errors
 
     def _fints_payment_file(self):

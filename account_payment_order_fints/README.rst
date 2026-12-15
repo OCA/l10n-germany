@@ -86,6 +86,14 @@ Transfers are sent for execution as soon as possible: the requested
 execution date of the payment file is replaced by 1999-01-01, as the
 banks require for transfers which are not scheduled.
 
+Known issues / Roadmap
+======================
+
+- Instant transfers (SEPA Instant Credit Transfer, local instrument
+  *INST*) via HKIPZ/HKIPM, which the banks announce including the
+  Verification of Payee. Until then, payment orders with instant
+  transfer lines are refused.
+
 Bug Tracker
 ===========
 

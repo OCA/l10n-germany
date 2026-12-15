@@ -402,6 +402,15 @@ class TestAccountPaymentOrderFints(AccountTestInvoicingCommon):
         self.assertEqual(self.provider.fints_state, "disconnected")
         self.assertEqual(order.state, "generated")
 
+    def test_send_instant_transfer(self):
+        """Instant transfers are not sent in a credit transfer order, the
+        banks reject them"""
+        order = self._order()
+        order.payment_line_ids[0].local_instrument = "INST"
+        with self.assertRaisesRegex(UserError, "Instant transfers"):
+            order.action_fints_send()
+        self.assertFalse(self.bank.transfers)
+
     def test_forged_wizard(self):
         order = self._order()
         self.bank.vop = self._vop("RVMC")
@@ -603,3 +612,15 @@ class TestAccountPaymentOrderFints(AccountTestInvoicingCommon):
             b"HIRMS:3:2:4+0020::Auftrag ausgefuehrt.'"
         )
         self.assertEqual(result[0], "done")
+
+    def test_client_error_9010_in_open_dialog(self):
+        """A 9010 rejecting the order shows the message of the bank, not the
+        hint of python-fints about the bank code"""
+        client = self._client()
+        response = SimpleNamespace(
+            code="9010", text="Ungültiger Wert in Pain Nachricht.", parameters=[]
+        )
+        with self.assertRaisesRegex(FinTSClientError, "Ungültiger Wert"):
+            client._process_response(SimpleNamespace(open=True), None, response)
+        with self.assertRaisesRegex(FinTSClientError, "could not fetch BPD"):
+            client._process_response(SimpleNamespace(open=False), None, response)

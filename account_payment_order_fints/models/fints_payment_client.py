@@ -280,6 +280,18 @@ class FinTSPaymentClient(FinTS3PinTanClient):
         self._raise_on_error(response)
         return self._continue_sepa_transfer(command_seg, response)
 
+    def _process_response(self, dialog, segment, response):
+        """Show the message of the bank for a 9010 in an open dialog.
+
+        python-fints raises "could not fetch BPD ... correct bank identifier"
+        for every 9010, which only fits the dialog initialization. Once the
+        dialog is open, a 9010 rejects the order, e.g. "Ungültiger Wert in
+        Pain Nachricht.", and the user needs that message.
+        """
+        if response.code == "9010" and dialog.open:
+            raise FinTSClientError(f"{response.code} {response.text}")
+        return super()._process_response(dialog, segment, response)
+
     def send_tan(self, challenge, tan):
         """Same as in python-fints, but the answer to the status poll of a
         decoupled confirmation may come without HITAN.
