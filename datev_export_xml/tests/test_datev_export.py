@@ -755,6 +755,27 @@ class TestDatevExport(BaseCommon):
         )
         self._run_test_out_invoice_datev_export(invoice)
 
+    def test_13b_out_invoice_long_partner_ref(self):
+        # The DATEV XSD limits order_id to 30 characters
+        self.env.company.datev_customer_order_ref = "partner"
+        invoice = self.create_out_invoice(
+            self.customer_de, self.start_date, self.end_date
+        )
+        invoice.ref = "A" * 40
+        self.assertEqual(invoice.datev_order_id(), "A" * 30)
+        self._run_test_out_invoice_datev_export(invoice)
+
+        # datev_order_id() also cuts the other sources to 30 characters
+        refund = self.InvoiceObj.new(
+            {"move_type": "out_refund", "invoice_origin": "B" * 40}
+        )
+        self.assertEqual(refund.datev_order_id(), "B" * 30)
+        entry = self.InvoiceObj.new({"move_type": "entry", "invoice_origin": "C" * 40})
+        self.assertEqual(entry.datev_order_id(), "C" * 30)
+        self.env.company.datev_customer_order_ref = "payment"
+        invoice.payment_reference = "D" * 40
+        self.assertEqual(invoice.datev_order_id(), "D" * 30)
+
     def test_14_datev_export_without_invoice(self):
         date_start = self.today - timedelta(days=self.today.weekday(), weeks=1)
         date_stop = date_start + timedelta(days=6)
