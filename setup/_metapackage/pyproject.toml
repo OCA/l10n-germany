@@ -1,7 +1,8 @@
 [project]
 name = "odoo-addons-oca-l10n-germany"
-version = "18.0.20260903.0"
+version = "18.0.20261221.0"
 dependencies = [
+    "odoo-addon-account_statement_import_online_fints==18.0.*",
     "odoo-addon-datev_export==18.0.*",
     "odoo-addon-datev_export_dtvf==18.0.*",
     "odoo-addon-datev_export_xml==18.0.*",
