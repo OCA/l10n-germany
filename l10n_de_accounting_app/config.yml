@@ -50,7 +50,17 @@ sections:
         label: German MIS Reports (P&L, Balance Sheet, SKR03/04)
         description: Profit/Loss, Balance Sheet, SKR03, SKR04.
 
-  - name: Bank Import
+  - name: Bank Interface
+    repo: l10n-germany
+    description: null
+    addons:
+      - name: account_statement_import_online_fints
+        label: FinTS Online Statement Import
+        description:
+          Pulls the bank statements directly from German banks via FinTS (formerly
+          HBCI), without a third party service in between.
+
+  - name: Other Bank Imports
     repo: bank-statement-import
     description: More connectors are available in the same repository.
     addons:
