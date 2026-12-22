@@ -33,7 +33,13 @@ From [OCA/l10n-germany](https://github.com/OCA/l10n-germany):
 
 - **l10n_de_mis_reports** — Profit/Loss, Balance Sheet, SKR03, SKR04.
 
-## Bank Import
+## Bank Interface
+
+From [OCA/l10n-germany](https://github.com/OCA/l10n-germany):
+
+- **account_statement_import_online_fints** — Pulls the bank statements directly from German banks via FinTS (formerly HBCI), without a third party service in between.
+
+## Other Bank Imports
 
 From [OCA/bank-statement-import](https://github.com/OCA/bank-statement-import):
 
