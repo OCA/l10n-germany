@@ -70,7 +70,7 @@
         <field name="description">4. Sonstige betr. Erträge</field>
         <field
             name="expression"
-        >- balp[2315%,2316%,2317%,2318%,251%,252%,266%,270%,271%,272%,273%,274%,275%,276%,284%,286%,857%,858%,859%,860%,861%,862%,863%,864%,88%,8918%,892%,893%]</field>
+        >- balp[2315%,2316%,2317%,2318%,251%,252%,266%,270%,271%,272%,273%,274%,275%,276%,857%,858%,859%,860%,861%,862%,863%,864%,88%,8918%,892%,893%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
@@ -121,7 +121,9 @@
         <field name="report_id" ref="mis_report_pl_skr03" />
         <field name="name">materialaufwand_a</field>
         <field name="description">a. Materialaufwand für RHB und bezogene Waren</field>
-        <field name="expression">balp[30%,32%,33%,34%,35%,36%,37%,38%,399%,40%]</field>
+        <field
+            name="expression"
+        >balp[30%,32%,33%,34%,35%,36%,37%,38%,395%,396%,399%,40%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
@@ -232,7 +234,7 @@
         <field name="report_id" ref="mis_report_pl_skr03" />
         <field name="name">abschreibungen_b</field>
         <field name="description">b. auf Vermögensgegenstände des UV</field>
-        <field name="expression">balp[243%,244%,4866%,487%,4880%,4882%,489%]</field>
+        <field name="expression">balp[243%,244%,4866%,4880%,4882%,489%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
@@ -348,7 +350,7 @@
         <field
             name="description"
         >12. Abschreibungen Finanzanlagen u. Wertpapiere</field>
-        <field name="expression">balp[487%,488%,489%]</field>
+        <field name="expression">balp[487%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
@@ -453,7 +455,7 @@
         <field name="description">16. Steuern vom Einkommen und Ertrag</field>
         <field
             name="expression"
-        >balp[221%,222%,223%,224%,225%,226%,227%,2280%,2281%,2282%,2283%,2284%,432%]</field>
+        >balp[220%,221%,222%,223%,224%,225%,226%,227%,2280%,2281%,2282%,2283%,2284%,432%]</field>
         <field name="type">num</field>
         <field name="compare_method">pct</field>
         <field name="style_id" ref="style_l10n_de_level2" />
