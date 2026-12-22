@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record model="mis.report" id="mis_report_pl_hgb">
+        <field name="name">Profit and Loss (HGB)</field>
+        <field
+            name="description"
+        >German profit and loss statement (§ 275 HGB) by the account tags of SKR03 and SKR04</field>
+        <field name="style_id" ref="mis_report_style_l10n_de_base" />
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_betriebliche_ertraege">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">betriebliche_ertraege</field>
+        <field name="description">Betriebliche Erträge</field>
+        <field name="type">str</field>
+        <field name="compare_method">none</field>
+        <field name="style_id" ref="style_l10n_de_level1_green" />
+        <field name="sequence">10</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_umsatzerloese">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">umsatzerloese</field>
+        <field name="description">1. Umsatzerlöse</field>
+        <field
+            name="expression"
+        >- balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_01').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">20</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_bestandsveraenderungen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">bestandsveraenderungen</field>
+        <field
+            name="description"
+        >2. Erhöhung oder Verminderung des Bestands an fertigen und unfertigen Erzeugnissen</field>
+        <field
+            name="expression"
+        >- balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_02').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">30</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_eigenleistungen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">eigenleistungen</field>
+        <field name="description">3. Andere aktivierte Eigenleistungen</field>
+        <field
+            name="expression"
+        >- balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_03').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">40</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_sonstige_ertraege">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">sonstige_ertraege</field>
+        <field name="description">4. Sonstige betriebliche Erträge</field>
+        <field
+            name="expression"
+        >- balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_04').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">50</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_total_ertraege">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">total_ertraege</field>
+        <field name="description">Total betriebliche Erträge</field>
+        <field
+            name="expression"
+        >+ umsatzerloese + bestandsveraenderungen + eigenleistungen + sonstige_ertraege</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level1_total" />
+        <field name="sequence">60</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_betriebliche_aufwendungen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">betriebliche_aufwendungen</field>
+        <field name="description">Betriebliche Aufwendungen</field>
+        <field name="type">str</field>
+        <field name="compare_method">none</field>
+        <field name="style_id" ref="style_l10n_de_level1_green" />
+        <field name="sequence">70</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_materialaufwand">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">materialaufwand</field>
+        <field name="description">5. Materialaufwand</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_05').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">80</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_personalaufwand">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">personalaufwand</field>
+        <field name="description">6. Personalaufwand</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_06').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">90</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_abschreibungen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">abschreibungen</field>
+        <field name="description">7. Abschreibungen</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_07').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">100</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_sonstige_aufwendungen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">sonstige_aufwendungen</field>
+        <field name="description">8. Sonstige betriebliche Aufwendungen</field>
+        <field name="type">str</field>
+        <field name="compare_method">none</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="sequence">110</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_raumkosten">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">raumkosten</field>
+        <field name="description">a. Raumkosten</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_08_1').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level3" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">120</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_versicherungen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">versicherungen</field>
+        <field name="description">b. Versicherungen, Beiträge und Abgaben</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_08_2').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level3" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">130</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_reparaturen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">reparaturen</field>
+        <field name="description">c. Reparaturen und Instandhaltung</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_08_3').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level3" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">140</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_fahrzeugkosten">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">fahrzeugkosten</field>
+        <field name="description">d. Fahrzeugkosten</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_08_4').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level3" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">150</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_werbe_reisekosten">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">werbe_reisekosten</field>
+        <field name="description">e. Werbe- und Reisekosten</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_08_5').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level3" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">160</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_warenabgabe">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">warenabgabe</field>
+        <field name="description">f. Kosten der Warenabgabe</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_08_6').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level3" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">170</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_verschiedene_kosten">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">verschiedene_kosten</field>
+        <field name="description">g. Verschiedene betriebliche Kosten</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_08_7').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level3" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">180</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_total_sonstige_aufwendungen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">total_sonstige_aufwendungen</field>
+        <field name="description">Total 8. Sonstige betriebliche Aufwendungen</field>
+        <field
+            name="expression"
+        >+ raumkosten + versicherungen + reparaturen + fahrzeugkosten + werbe_reisekosten + warenabgabe + verschiedene_kosten</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level3_total" />
+        <field name="sequence">190</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_total_aufwendungen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">total_aufwendungen</field>
+        <field name="description">Total betriebliche Aufwendungen</field>
+        <field
+            name="expression"
+        >+ materialaufwand + personalaufwand + abschreibungen + total_sonstige_aufwendungen</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level1_total" />
+        <field name="sequence">200</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_betriebsergebnis">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">betriebsergebnis</field>
+        <field name="description">Betriebsergebnis</field>
+        <field name="expression">+ total_ertraege - total_aufwendungen</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level1_total" />
+        <field name="sequence">210</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_finanzergebnis_header">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">finanzergebnis_header</field>
+        <field name="description">Finanzergebnis</field>
+        <field name="type">str</field>
+        <field name="compare_method">none</field>
+        <field name="style_id" ref="style_l10n_de_level1_green" />
+        <field name="sequence">220</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_ertraege_beteiligungen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">ertraege_beteiligungen</field>
+        <field name="description">9. Erträge aus Beteiligungen</field>
+        <field
+            name="expression"
+        >- balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_09').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">230</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_ertraege_wertpapiere">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">ertraege_wertpapiere</field>
+        <field
+            name="description"
+        >10. Erträge aus anderen Wertpapieren und Ausleihungen des Finanzanlagevermögens</field>
+        <field
+            name="expression"
+        >- balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_10').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">240</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_zinsertraege">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">zinsertraege</field>
+        <field name="description">11. Sonstige Zinsen und ähnliche Erträge</field>
+        <field
+            name="expression"
+        >- balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_11').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">250</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_abschreibungen_finanzanlagen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">abschreibungen_finanzanlagen</field>
+        <field
+            name="description"
+        >12. Abschreibungen auf Finanzanlagen und auf Wertpapiere des Umlaufvermögens</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_12').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">260</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_zinsaufwendungen">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">zinsaufwendungen</field>
+        <field name="description">13. Zinsen und ähnliche Aufwendungen</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_13').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">270</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_finanzergebnis">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">finanzergebnis</field>
+        <field name="description">Finanzergebnis</field>
+        <field
+            name="expression"
+        >+ ertraege_beteiligungen + ertraege_wertpapiere + zinsertraege - abschreibungen_finanzanlagen - zinsaufwendungen</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level1_total" />
+        <field name="sequence">280</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_steuern_ertrag">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">steuern_ertrag</field>
+        <field name="description">14. Steuern vom Einkommen und vom Ertrag</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_14').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">290</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_ergebnis_nach_steuern">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">ergebnis_nach_steuern</field>
+        <field name="description">15. Ergebnis nach Steuern</field>
+        <field
+            name="expression"
+        >+ betriebsergebnis + finanzergebnis - steuern_ertrag</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level1_total" />
+        <field name="sequence">300</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_sonstige_steuern">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">sonstige_steuern</field>
+        <field name="description">16. Sonstige Steuern</field>
+        <field
+            name="expression"
+        >balp[('tag_ids', '=', ref('l10n_de.tag_de_pl_15').id)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level2" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">310</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_ohne_tag">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">ohne_tag</field>
+        <field name="description">Erfolgskonten ohne Tag</field>
+        <field
+            name="expression"
+        >- balp[('include_initial_balance', '=', False), ('tag_ids', '=', False)]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_imbalance" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field
+            name="auto_expand_accounts_style_id"
+            ref="style_l10n_de_level3_accounts"
+        />
+        <field name="sequence">320</field>
+    </record>
+    <record model="mis.report.kpi" id="mis_report_pl_hgb_jahresergebnis">
+        <field name="report_id" ref="mis_report_pl_hgb" />
+        <field name="name">jahresergebnis</field>
+        <field name="description">17. Jahresüberschuss / Jahresfehlbetrag</field>
+        <field
+            name="expression"
+        >+ ergebnis_nach_steuern - sonstige_steuern + ohne_tag</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="style_id" ref="style_l10n_de_level1_total" />
+        <field name="sequence">330</field>
+    </record>
+</odoo>
