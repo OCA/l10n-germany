@@ -1,5 +1,6 @@
 # Copyright 2018 elego Software Solutions GmbH - Yu Weng
 # Copyright 2018 initOS GmbH - Nikolina Todorova
+# Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
@@ -13,7 +14,6 @@
         "calendar_public_holiday",
     ],
     "data": [
-        "security/ir.model.access.csv",
-        "wizards/hr_holidays_public_generator_view.xml",
+        "data/calendar_public_holiday_template_de.xml",
     ],
 }
