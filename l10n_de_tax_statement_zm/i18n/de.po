@@ -119,6 +119,27 @@ msgid "Partner"
 msgstr ""
 
 #. module: l10n_de_tax_statement_zm
+#. odoo-python
+#: code:addons/l10n_de_tax_statement_zm/models/l10n_de_tax_statement_zm_line.py:0
+#, python-format
+msgid ""
+"Partner \"%(partner)s\" has a VAT number of Northern Ireland (%(vat)s), only "
+"deliveries of goods to Northern Ireland belong to the ZM, not services. "
+"Please check the taxes of the services."
+msgstr ""
+"Partner \"%(partner)s\" hat eine USt-IdNr. von Nordirland (%(vat)s). Nur "
+"Warenlieferungen nach Nordirland gehören in die Zusammenfassende Meldung, "
+"keine sonstigen Leistungen. Bitte überprüfen Sie die Steuern der sonstigen "
+"Leistungen."
+
+#. module: l10n_de_tax_statement_zm
+#. odoo-python
+#: code:addons/l10n_de_tax_statement_zm/models/l10n_de_tax_statement.py:0
+#, python-format
+msgid "Partner %(partner)s has no VAT number!"
+msgstr "Partner %(partner)s hat keine USt-IdNr.!"
+
+#. module: l10n_de_tax_statement_zm
 #: code:addons/l10n_de_tax_statement_zm/models/l10n_de_tax_statement.py:0
 #, python-format
 msgid "Partner {} has no vat id!"
@@ -136,6 +157,20 @@ msgstr "Für eine Neuberechnung der Positionen klicken Sie auf <span class=\"tex
 #: model:ir.model.fields,field_description:l10n_de_tax_statement_zm.field_l10n_de_tax_statement_zm_line__statement_id
 msgid "Statement"
 msgstr "Zusammenfassende Meldung"
+
+#. module: l10n_de_tax_statement_zm
+#. odoo-python
+#: code:addons/l10n_de_tax_statement_zm/models/l10n_de_tax_statement_zm_line.py:0
+#, python-format
+msgid ""
+"The VAT number \"%(vat)s\" of partner \"%(partner)s\" must start with the "
+"VAT prefix of another EU country for the ZM report, e.g. FR, EL for Greece or"
+" XI for Northern Ireland. Please check your configuration."
+msgstr ""
+"Die USt-IdNr. \"%(vat)s\" des Partners \"%(partner)s\" muss für die "
+"Zusammenfassende Meldung mit dem Länderkennzeichen eines anderen EU-"
+"Mitgliedstaats beginnen, z. B. FR, EL für Griechenland oder XI für "
+"Nordirland. Bitte überprüfen Sie Ihre Konfiguration."
 
 #. module: l10n_de_tax_statement_zm
 #: model:ir.model.fields,field_description:l10n_de_tax_statement_zm.field_l10n_de_tax_statement__zm_total
@@ -166,6 +201,18 @@ msgstr "USt-IdNr. (EU-Erwerber)"
 #: model:ir.model.fields,field_description:l10n_de_tax_statement_zm.field_l10n_de_tax_statement_zm_line__vat
 msgid "Vat"
 msgstr "USt-IdNr. (EU-Erwerber)"
+
+#. module: l10n_de_tax_statement_zm
+#. odoo-python
+#: code:addons/l10n_de_tax_statement_zm/models/l10n_de_tax_statement_zm_line.py:0
+#, python-format
+msgid ""
+"Wrong country code (%(code)s) for ZM report at partner \"%(partner)s\" with "
+"VAT number \"%(vat)s\". Please check your configuration."
+msgstr ""
+"Falsches Länderkennzeichen (%(code)s) für die Zusammenfassende Meldung bei "
+"Partner \"%(partner)s\" mit USt-IdNr. \"%(vat)s\". Bitte überprüfen Sie Ihre "
+"Konfiguration."
 
 #. module: l10n_de_tax_statement_zm
 #. odoo-python
