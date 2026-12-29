@@ -640,6 +640,11 @@ msgid "Name"
 msgstr ""
 
 #. module: datev_export_xml
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
