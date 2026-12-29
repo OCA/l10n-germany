@@ -826,6 +826,19 @@ class TestDatevExport(BaseCommon):
         with self.assertRaises(UserError):
             self.DatevExportObj.export_zip_invoice(in_invoice.ids + out_invoice.ids)
 
+    def test_collective_partner_account(self):
+        account = self.vendor_de.property_account_payable_id
+        invoice = self.create_in_invoice(self.vendor_de)
+        generator = self.env["datev.xml.generator"]
+        for code, expected in (("1610", []), ("070001", ["70001"])):
+            account.code = code
+            _name, xml = generator.generate_xml_invoice(invoice, check_xsd=True)
+            root = etree.fromstring(xml)
+            self.assertEqual(
+                root.xpath("//*[local-name()='supplier_party']/*/@bp_account_no"),
+                expected,
+            )
+
     def test_period(self):
         checks = [
             ("day", (2022, 6, 15), (2022, 6, 14), (2022, 6, 14)),

@@ -19,7 +19,11 @@
             />
         </t>
 
-        <booking_info_bp t-if="account" t-att-bp_account_no="account.code" />
+        <!-- DATEV accepts only personal accounts (at least 5 digits) here -->
+        <booking_info_bp
+            t-if="account and account.code.isdigit() and int(account.code) &gt;= 10000"
+            t-att-bp_account_no="int(account.code)"
+        />
     </template>
 
     <template id="export_invoice_line_item">
