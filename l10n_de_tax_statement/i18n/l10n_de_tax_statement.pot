@@ -589,6 +589,11 @@ msgid "Name"
 msgstr ""
 
 #. module: l10n_de_tax_statement
+#: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: l10n_de_tax_statement
 #: model:ir.model.fields,field_description:l10n_de_tax_statement.field_l10n_de_tax_statement__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
