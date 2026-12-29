@@ -807,6 +807,18 @@ class TestDatevExport(BaseCommon):
         )
         self._run_test_out_inv_datev_export_manually(invoice)
 
+    def test_field_lengths(self):
+        self.customer_de.city = "c" * 31
+        self.analytic_account_it.code = "a" * 37
+        self.consulting.default_code = "p" * 41
+        self.consulting.uom_id.name = "u" * 41
+        self.customer_de.property_payment_term_id = self.env[
+            "account.payment.term"
+        ].create({"name": "t" * 61})
+        invoice = self.create_out_invoice(self.customer_de)
+        # Raises if a value is longer than allowed by the XSD
+        self.env["datev.xml.generator"].generate_xml_invoice(invoice, check_xsd=True)
+
     def test_16_manual_export(self):
         out_invoice = self.create_out_invoice(
             self.customer_de, self.start_date, self.end_date
