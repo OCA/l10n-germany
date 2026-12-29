@@ -18,53 +18,6 @@ msgstr ""
 
 #. module: datev_export_xml
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.view_datev_export_form
-msgid ""
-"<i class=\"fa fa-exclamation-triangle mr4\" aria-hidden=\"true\"/>\n"
-"                                Downloading large files may fail due to "
-"server settings!"
-msgstr ""
-"<i class=\"fa fa-exclamation-triangle mr4\" aria-hidden=\"true\"/>\n"
-"                                Herunterladen großer Dateien kann aufgrund "
-"der Servereinstellungen fehlschlagen!"
-
-#. module: datev_export_xml
-#: model_terms:ir.ui.view,arch_db:datev_export_xml.res_config_settings_view_form
-msgid ""
-"<span class=\"o_form_label\">Customer Order Reference</span>\n"
-"                        <span class=\"fa fa-lg fa-building-o\" "
-"title=\"Values set here are company-specific.\" aria-label=\"Values set here "
-"are company-specific.\" groups=\"base.group_multi_company\"/>"
-msgstr ""
-
-#. module: datev_export_xml
-#: model_terms:ir.ui.view,arch_db:datev_export_xml.res_config_settings_view_form
-msgid ""
-"<span class=\"o_form_label\">Default Period</span>\n"
-"                        <span class=\"fa fa-lg fa-building-o\" "
-"title=\"Values set here are company-specific.\" aria-label=\"Values set here "
-"are company-specific.\" groups=\"base.group_multi_company\"/>"
-msgstr ""
-
-#. module: datev_export_xml
-#: model_terms:ir.ui.view,arch_db:datev_export_xml.res_config_settings_view_form
-msgid ""
-"<span class=\"o_form_label\">Export State</span>\n"
-"                        <span class=\"fa fa-lg fa-building-o\" "
-"title=\"Values set here are company-specific.\" aria-label=\"Values set here "
-"are company-specific.\" groups=\"base.group_multi_company\"/>"
-msgstr ""
-
-#. module: datev_export_xml
-#: model_terms:ir.ui.view,arch_db:datev_export_xml.res_config_settings_view_form
-msgid ""
-"<span class=\"o_form_label\">Vendor Order Reference</span>\n"
-"                        <span class=\"fa fa-lg fa-building-o\" "
-"title=\"Values set here are company-specific.\" aria-label=\"Values set here "
-"are company-specific.\" groups=\"base.group_multi_company\"/>"
-msgstr ""
-
-#. module: datev_export_xml
-#: model_terms:ir.ui.view,arch_db:datev_export_xml.view_datev_export_form
 msgid "<span class=\"o_stat_text\">Invoices</span>"
 msgstr "<span class=\"o_stat_text\">Rechnungen</span>"
 
@@ -74,13 +27,72 @@ msgid "<span class=\"o_stat_text\">Problems</span>"
 msgstr ""
 
 #. module: datev_export_xml
+#: model_terms:ir.ui.view,arch_db:datev_export_xml.view_datev_export_form
+msgid ""
+"<span invisible=\"line_count &gt; 0\">\n"
+"                            <strong>The zip files can be downloaded here "
+"after creation!</strong>\n"
+"                        </span>"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:account.account,name:datev_export_xml.account_datev_rec_DE
+msgid "A-Customer Account DE"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:account.account,name:datev_export_xml.account_datev_rec_EU
+msgid "A-Customer Account EU"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:account.account,name:datev_export_xml.account_datev_rec_NonEU
+msgid "A-Customer Account Non-EU"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:account.account,name:datev_export_xml.account_datev_expense
+msgid "A-Expense"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:account.analytic.account,name:datev_export_xml.analytic_account_datev_01
+msgid "A-IT"
+msgstr ""
+
+#. module: datev_export_xml
 #: model:product.template,name:datev_export_xml.product_datev_01_product_template
 msgid "A-IT-Consulting"
 msgstr ""
 
 #. module: datev_export_xml
+#: model:account.account,name:datev_export_xml.account_datev_income
+msgid "A-Income"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:account.analytic.account,name:datev_export_xml.analytic_account_datev_02
+msgid "A-Office"
+msgstr ""
+
+#. module: datev_export_xml
 #: model:product.template,name:datev_export_xml.product_datev_02_product_template
 msgid "A-Office-Lease"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:account.account,name:datev_export_xml.account_datev_pay_DE
+msgid "A-Vendor Account DE"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:account.account,name:datev_export_xml.account_datev_pay_EU
+msgid "A-Vendor Account EU"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:account.account,name:datev_export_xml.account_datev_pay_NonEU
+msgid "A-Vendor Account Non-EU"
 msgstr ""
 
 #. module: datev_export_xml
@@ -109,7 +121,7 @@ msgid "Activity Type Icon"
 msgstr ""
 
 #. module: datev_export_xml
-#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__attachment_id
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__attachment_id
 msgid "Attachment"
 msgstr "Anhang"
 
@@ -117,6 +129,11 @@ msgstr "Anhang"
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__message_attachment_count
 msgid "Attachment Count"
 msgstr "# Anhänge"
+
+#. module: datev_export_xml
+#: model:res.groups,comment:datev_export_xml.group_datev_export_user
+msgid "Billing users can create and manage DATEV exports"
+msgstr ""
 
 #. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__check_xsd
@@ -142,6 +159,16 @@ msgstr "Unternehmen"
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__company_id
 msgid "Company"
 msgstr "Unternehmen"
+
+#. module: datev_export_xml
+#: model:account.account,name:datev_export_xml.account_datev_pay
+msgid "Company Account Payable"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:account.account,name:datev_export_xml.account_datev_rec
+msgid "Company Account Receivable"
+msgstr ""
 
 #. module: datev_export_xml
 #: model:ir.model,name:datev_export_xml.model_res_config_settings
@@ -179,11 +206,13 @@ msgstr "Erstelle Exportdatei"
 
 #. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__create_uid
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__create_date
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__create_date
 msgid "Created on"
 msgstr ""
 
@@ -194,17 +223,18 @@ msgid "Customer Order Reference"
 msgstr "Kundenbestellreferenz"
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/datev_export.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__datev_export_xml__export_type__out
-#, python-format
 msgid "Customers"
 msgstr "Kunden"
 
 #. module: datev_export_xml
+#: model:res.groups,name:datev_export_xml.group_datev_export_user
+msgid "DATEV Export User"
+msgstr ""
+
+#. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid "DATEV Export file is ready to download!"
 msgstr "Die DATEV Exportdatei ist bereit zum Download!"
 
@@ -222,6 +252,11 @@ msgid "DATEV XML Export"
 msgstr "DATEV XML Export"
 
 #. module: datev_export_xml
+#: model:ir.model,name:datev_export_xml.model_datev_export_xml_line
+msgid "DATEV XML Export Line"
+msgstr ""
+
+#. module: datev_export_xml
 #: model:ir.actions.act_window,name:datev_export_xml.action_datev_export_wizard
 msgid "DATEV XML Export Wizard"
 msgstr "Datev XML Exportassistent"
@@ -233,7 +268,6 @@ msgstr "DATEV XML Generator"
 
 #. module: datev_export_xml
 #: model:ir.actions.server,name:datev_export_xml.cron_create_datev_export_ir_actions_server
-#: model:ir.cron,cron_name:datev_export_xml.cron_create_datev_export
 msgid "DATEV XML: Create Export File"
 msgstr "DATEV XML: Erstelle Exportdatei"
 
@@ -245,7 +279,6 @@ msgstr "DATEV ZIP Generator"
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid ""
 "Data Insufficient!\n"
 "Please select Period or at least Start Date."
@@ -256,7 +289,6 @@ msgstr ""
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_zip_generator.py:0
-#, python-format
 msgid ""
 "Data Insufficient!\n"
 "You have to fill the address for partner of invoice %s. The partner address "
@@ -281,20 +313,17 @@ msgstr "Datev Exportstatus"
 #. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_account_bank_statement_line__datev_validation
 #: model:ir.model.fields,field_description:datev_export_xml.field_account_move__datev_validation
-#: model:ir.model.fields,field_description:datev_export_xml.field_account_payment__datev_validation
 msgid "Datev Validation"
 msgstr ""
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/res_company.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__res_company__datev_default_period__day
-#, python-format
 msgid "Day"
 msgstr "Tag"
 
 #. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__display_name
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -336,23 +365,17 @@ msgid "Document(s)"
 msgstr "Dokument(e)"
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/datev_export.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__datev_export_xml__state__done
-#, python-format
 msgid "Done"
 msgstr "Fertig"
 
 #. module: datev_export_xml
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.view_datev_export_form
-msgid "Download File"
-msgstr "Downloaddatei"
+msgid "Download"
+msgstr ""
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/datev_export.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__datev_export_xml__state__draft
-#, python-format
 msgid "Draft"
 msgstr "Entwurf"
 
@@ -365,9 +388,13 @@ msgstr "Ausnahmeinformation"
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid "Exception while creating DATEV-Export file!"
 msgstr "Ausnahme während der Erstellung der DATEV-Export Datei!"
+
+#. module: datev_export_xml
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__export_id
+msgid "Export"
+msgstr ""
 
 #. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__export_invoice
@@ -385,29 +412,29 @@ msgid "Export Type"
 msgstr "Exporttyp"
 
 #. module: datev_export_xml
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__invoices_exported_count
+msgid "Exported Invoices"
+msgstr ""
+
+#. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_account_bank_statement_line__datev_exported
 #: model:ir.model.fields,field_description:datev_export_xml.field_account_move__datev_exported
-#: model:ir.model.fields,field_description:datev_export_xml.field_account_payment__datev_exported
 msgid "Exported to Datev"
 msgstr "Exportiert nach Datev"
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/datev_export.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__datev_export_xml__state__failed
-#, python-format
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
 #. module: datev_export_xml
-#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__datev_filesize
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__filesize
 msgid "Filesize"
 msgstr "Dateigröße"
 
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid ""
 "Filtered Export of %(count)s Documents\n"
 "Date Range: %(start)s-%(stop)s\n"
@@ -443,12 +470,18 @@ msgid "General Settings"
 msgstr "Allgemeine Einstellungen"
 
 #. module: datev_export_xml
+#: model_terms:ir.ui.view,arch_db:datev_export_xml.view_datev_export_form
+msgid "Generated Files"
+msgstr ""
+
+#. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__has_message
 msgid "Has Message"
 msgstr ""
 
 #. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__id
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__id
 msgid "ID"
 msgstr ""
 
@@ -484,28 +517,28 @@ msgstr ""
 #. module: datev_export_xml
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.res_config_settings_view_form
 msgid ""
-"If set, the invoices are marked as exported when finishing a Datev export.\n"
-"                            Only not yet exported invoices are suggested for "
-"next Datev export."
+"If set, the invoices are marked as exported when finishing a Datev export. "
+"Only not yet exported invoices are suggested for next Datev export."
 msgstr ""
 
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
+#: code:addons/datev_export_xml/models/datev_export_line.py:0
 msgid "Included Invoices"
 msgstr "Enthaltene Rechnungen"
 
 #. module: datev_export_xml
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__invoice_ids
+msgid "Invoice"
+msgstr ""
+
+#. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__invoice_ids
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__invoices_count
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.view_datev_export_form
 msgid "Invoices"
 msgstr "Rechnungen"
-
-#. module: datev_export_xml
-#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__invoices_count
-msgid "Invoices Count"
-msgstr "Anzahl der Rechnungen"
 
 #. module: datev_export_xml
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.view_account_invoice_filter
@@ -520,14 +553,12 @@ msgstr ""
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid "It's not allowed to set a running export to draft!"
 msgstr "Es ist nicht gestattet einen laufenden Export auf Entwurf zu setzen!"
 
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid "It's not allowed to set an already running export to pending!"
 msgstr "Es ist nicht gestattet einen laufenden Export neu einzureihen!"
 
@@ -542,29 +573,30 @@ msgid "Journal Item"
 msgstr ""
 
 #. module: datev_export_xml
-#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml____last_update
-msgid "Last Modified on"
-msgstr ""
-
-#. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__write_uid
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__write_date
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__write_date
 msgid "Last Updated on"
 msgstr ""
 
 #. module: datev_export_xml
-#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__message_main_attachment_id
-msgid "Main Attachment"
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__line_count
+msgid "Line Count"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__line_ids
+msgid "Lines"
 msgstr ""
 
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid ""
 "Manual Export of %(count)s Documents\n"
 "Numbers: %(names)s"
@@ -590,7 +622,6 @@ msgstr "Manuell Ausgewählte Dokumente"
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid "Manually set to Done by %s!"
 msgstr ""
 
@@ -612,17 +643,13 @@ msgstr ""
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid ""
 "Missing Data\n"
 "Please choose which documents you want to export!"
 msgstr ""
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/res_company.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__res_company__datev_default_period__month
-#, python-format
 msgid "Month"
 msgstr "Monat"
 
@@ -633,7 +660,13 @@ msgstr ""
 
 #. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__name
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml_line__filename
 msgid "Name"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
 msgstr ""
 
 #. module: datev_export_xml
@@ -654,14 +687,12 @@ msgstr ""
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_zip_generator.py:0
-#, python-format
 msgid "No Invoices Selected!"
 msgstr "Keine Rechnungen ausgewählt!"
 
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid "No invoices/refunds for export!"
 msgstr "Keine Rechnungen/Gutschrifen für Export!"
 
@@ -696,13 +727,21 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/res_company.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__res_company__datev_customer_order_ref__odoo
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__res_company__datev_vendor_order_ref__odoo
-#, python-format
 msgid "Odoo Reference"
 msgstr "Odoo Referenz"
+
+#. module: datev_export_xml
+#: model:ir.model.constraint,message:datev_export_xml.constraint_res_company_check_package_limit
+msgid "Package Limit for DATEV must be between 20MB and 400MB"
+msgstr ""
+
+#. module: datev_export_xml
+#: model:ir.model.fields,field_description:datev_export_xml.field_res_company__datev_package_limit
+#: model:ir.model.fields,field_description:datev_export_xml.field_res_config_settings__datev_package_limit
+msgid "Package Limit in MB"
+msgstr ""
 
 #. module: datev_export_xml
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.view_datev_export_form
@@ -710,28 +749,19 @@ msgid "Partner"
 msgstr "Partner"
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/res_company.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__res_company__datev_customer_order_ref__partner
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__res_company__datev_vendor_order_ref__partner
-#, python-format
 msgid "Partner Reference"
 msgstr "Partnerreferenz"
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/res_company.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__res_company__datev_customer_order_ref__payment
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__res_company__datev_vendor_order_ref__payment
-#, python-format
 msgid "Payment Reference"
 msgstr "Bezahlreferenz"
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/datev_export.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__datev_export_xml__state__pending
-#, python-format
 msgid "Pending"
 msgstr "Ausstehend"
 
@@ -743,7 +773,6 @@ msgstr "Periode:"
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid "Problematic Invoices"
 msgstr ""
 
@@ -783,10 +812,7 @@ msgid "Restart"
 msgstr "Neustarten"
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/datev_export.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__datev_export_xml__state__running
-#, python-format
 msgid "Running"
 msgstr "Laufend"
 
@@ -799,6 +825,11 @@ msgstr "Setze Fertig"
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.view_datev_export_form
 msgid "Set to draft"
 msgstr "Auf Entwurf setzen"
+
+#. module: datev_export_xml
+#: model_terms:ir.ui.view,arch_db:datev_export_xml.view_datev_export_form
+msgid "Show Invoices"
+msgstr ""
 
 #. module: datev_export_xml
 #: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__state
@@ -845,27 +876,15 @@ msgstr ""
 "Aktivität auf Sie angewendet."
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
+#: model_terms:ir.ui.view,arch_db:datev_export_xml.res_config_settings_view_form
 msgid ""
-"The numbers of invoices/refunds is limited to 4999 by DATEV! Please decrease "
-"the number of documents or deactivate Check XSD."
+"The package size in MB before a new ZIP archive is created. The value should "
+"be between 20 MB and 400 MB"
 msgstr ""
-"Die Anzahl der Rechnungen/Gutschriften ist durch DATEV begrenzt auf 4999! "
-"Bitte verringern Sie die Anzahl der Dokumente oder deaktivieren Sie Prüfe "
-"XSD."
-
-#. module: datev_export_xml
-#: model_terms:ir.ui.view,arch_db:datev_export_xml.view_datev_export_form
-msgid "The zip file can be downloaded here after creation!"
-msgstr ""
-"Die ZIP-Datei kann nach erfolgreicher Erstellung hier heruntergeladen werden!"
 
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_xml_generator.py:0
-#, python-format
 msgid "There are multiple taxes in the following invoices: %(invoices)s"
 msgstr ""
 
@@ -883,6 +902,11 @@ msgstr "Datum bis"
 #: model_terms:ir.ui.view,arch_db:datev_export_xml.view_account_invoice_filter
 msgid "To be exported to Datev"
 msgstr "Nach Datev zu exportieren"
+
+#. module: datev_export_xml
+#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__invoices_count
+msgid "Total Invoices"
+msgstr ""
 
 #. module: datev_export_xml
 #: model:ir.model.fields,help:datev_export_xml.field_datev_export_xml__activity_exception_decoration
@@ -910,10 +934,7 @@ msgid "Vendor Order Reference"
 msgstr "Lieferantenbestellreferenz"
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/datev_export.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__datev_export_xml__export_type__in
-#, python-format
 msgid "Vendors"
 msgstr "Kreditoren"
 
@@ -928,17 +949,13 @@ msgid "Website communication history"
 msgstr ""
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/res_company.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__res_company__datev_default_period__week
-#, python-format
 msgid "Week"
 msgstr "Woche"
 
 #. module: datev_export_xml
 #: model:ir.model.fields,help:datev_export_xml.field_account_bank_statement_line__datev_exported
 #: model:ir.model.fields,help:datev_export_xml.field_account_move__datev_exported
-#: model:ir.model.fields,help:datev_export_xml.field_account_payment__datev_exported
 msgid ""
 "When finishing a datev export the processed invoices are marked as "
 "exported.\n"
@@ -952,7 +969,6 @@ msgstr ""
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_xml_generator.py:0
-#, python-format
 msgid ""
 "Wrong Data in XML file!\n"
 "Try to solve the problem with '%s' according to message below:\n"
@@ -964,17 +980,13 @@ msgstr ""
 "\n"
 
 #. module: datev_export_xml
-#. odoo-python
-#: code:addons/datev_export_xml/models/res_company.py:0
 #: model:ir.model.fields.selection,name:datev_export_xml.selection__res_company__datev_default_period__year
-#, python-format
 msgid "Year"
 msgstr "Jahr"
 
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid "You can't export incoming and outgoing invoices at the same time"
 msgstr ""
 "Ein gleichzeitiger Export von eingehenden und ausgehenden Rechnungen ist "
@@ -983,25 +995,48 @@ msgstr ""
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid "You need to choose an export type (Customer/Vendor)!"
 msgstr "Sie müssen einen Exporttypen auswählen (Debitoren/Kreditoren)!"
 
 #. module: datev_export_xml
 #. odoo-python
 #: code:addons/datev_export_xml/models/datev_export.py:0
-#, python-format
 msgid ""
 "You need to choose which documents types (Invoices/Refunds) you want to "
 "export!"
 msgstr "Sie müssen die Dokumententypen auswählen, die sie exportieren möchten!"
 
-#. module: datev_export_xml
-#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__datev_file
-msgid "ZIP file"
-msgstr "ZIP-Datei"
+#~ msgid ""
+#~ "<i class=\"fa fa-exclamation-triangle mr4\" aria-hidden=\"true\"/>\n"
+#~ "                                Downloading large files may fail due to "
+#~ "server settings!"
+#~ msgstr ""
+#~ "<i class=\"fa fa-exclamation-triangle mr4\" aria-hidden=\"true\"/>\n"
+#~ "                                Herunterladen großer Dateien kann "
+#~ "aufgrund der Servereinstellungen fehlschlagen!"
 
-#. module: datev_export_xml
-#: model:ir.model.fields,field_description:datev_export_xml.field_datev_export_xml__datev_filename
-msgid "ZIP filename"
-msgstr "ZIP-Dateiname"
+#~ msgid "Download File"
+#~ msgstr "Downloaddatei"
+
+#~ msgid "Invoices Count"
+#~ msgstr "Anzahl der Rechnungen"
+
+#, python-format
+#~ msgid ""
+#~ "The numbers of invoices/refunds is limited to 4999 by DATEV! Please "
+#~ "decrease the number of documents or deactivate Check XSD."
+#~ msgstr ""
+#~ "Die Anzahl der Rechnungen/Gutschriften ist durch DATEV begrenzt auf 4999! "
+#~ "Bitte verringern Sie die Anzahl der Dokumente oder deaktivieren Sie Prüfe "
+#~ "XSD."
+
+#~ msgid "The zip file can be downloaded here after creation!"
+#~ msgstr ""
+#~ "Die ZIP-Datei kann nach erfolgreicher Erstellung hier heruntergeladen "
+#~ "werden!"
+
+#~ msgid "ZIP file"
+#~ msgstr "ZIP-Datei"
+
+#~ msgid "ZIP filename"
+#~ msgstr "ZIP-Dateiname"
