@@ -68,21 +68,15 @@
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
                 <t t-call="web.external_layout">
-                    <div class="page o_content_pdf">
-                        <div
-                            class="oe_structure"
-                            id="oe_structure_report_meal_allowance"
-                        />
-                        <t
-                            t-call="hr_expense_meal_allowance.document_expense_meal_allowance"
-                        />
-                    </div>
+                    <t
+                        t-call="hr_expense_meal_allowance.document_expense_meal_allowance"
+                    />
                 </t>
             </t>
         </t>
     </template>
     <template id="document_expense_meal_allowance">
-        <div class="page" t-if="o.is_meal_allowance">
+        <div class="page o_content_pdf" t-if="o.is_meal_allowance">
             <div class="oe_structure" id="oe_structure_meal_allowance_section" />
             <h2 style="display: inline-block;">
                 <span t-field="o.name">Meal Allowance</span>
@@ -188,12 +182,9 @@
         <field
             name="print_report_name"
         >'Meal Allowance - %s - %s' % (object.employee_id.name, (object.name).replace('/', ''))</field>
-        <!-- Explicitly empty: the module attaches the PDF itself on approval.
-             A "Save as Attachment Prefix" configured here (e.g. manually in a
-             database) would make every render save a duplicate attachment.
-             Declaring the fields forces them back on every module upgrade. -->
-        <field name="attachment" eval="False" />
-        <field name="attachment_use" eval="False" />
-        <field name="binding_type">report</field>
+        <!-- Only used for the attachment generated on approval; printing goes
+             through the core expense report. Databases upgraded from 18.0
+             still have the print menu entry. -->
+        <field name="binding_model_id" eval="False" />
     </record>
 </odoo>

@@ -530,20 +530,19 @@ class HrExpense(BaseCommon):
             expense.action_approve()
         self.assertEqual(len(self._get_expense_attachments(expense)), 2)
 
+        # The report is found again even if its file name would differ now
+        expense.name = "Renamed"
         expense.action_reset()
         self.assertEqual(expense.state, "draft")
         attachments = self._get_expense_attachments(expense)
         self.assertEqual(attachments, receipt, "Only the report must be removed")
+        self.assertFalse(expense.meal_allowance_attachment_id)
 
         expense.action_submit()
         if expense.state != "approved":
             expense.action_approve()
         attachments = self._get_expense_attachments(expense)
-        self.assertEqual(len(attachments), 2)
-        self.assertEqual(
-            len(attachments.filtered(lambda a: a.name == self.meal_report_pdf_name)),
-            1,
-        )
+        self.assertEqual(attachments, receipt + expense.meal_allowance_attachment_id)
         meal_report_calls = [
             call
             for call in mock_render.call_args_list
@@ -571,6 +570,40 @@ class HrExpense(BaseCommon):
         self.assertEqual(len(attachments), 2)
         self.assertIn(self.meal_report_pdf_name, attachments.mapped("name"))
         self.assertIn(receipt, attachments)
+
+    def test_report_rendered_in_company_language(self):
+        """The PDF goes to accounting: it uses the language of the company,
+        not the one of the approving user or the employee."""
+        self.env["res.lang"]._activate_lang("de_DE")
+        self.company.partner_id.lang = "de_DE"
+        expense = self._create_meal_expense()
+        langs = []
+
+        def render(report, report_ref, res_ids=None, data=None):
+            if self._is_meal_report_ref(report_ref):
+                langs.append(report.env.lang)
+            return b"PDF content", "application/pdf"
+
+        with patch.object(
+            type(self.meal_report),
+            "_render_qweb_pdf",
+            autospec=True,
+            side_effect=render,
+        ):
+            expense.action_submit()
+            if expense.state != "approved":
+                expense.action_approve()
+        self.assertNotEqual(self.env.lang, "de_DE")
+        self.assertEqual(langs, ["de_DE"])
+
+    def test_copy_keeps_included_meals(self):
+        expense = self._create_meal_expense()
+        expense.meal_allowance_ids.breakfast_included = True
+        copy = expense.copy()
+        self.assertEqual(len(copy.meal_allowance_ids), 1)
+        self.assertTrue(copy.meal_allowance_ids.breakfast_included)
+        self.assertEqual(copy.total_amount_currency, expense.total_amount_currency)
+        self.assertTrue(expense.total_amount_currency)
 
     def test_update_meal_lines_missing_timezone(self):
         expense = self.env["hr.expense"].create(
