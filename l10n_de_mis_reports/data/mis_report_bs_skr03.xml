@@ -1143,4 +1143,16 @@
         <field name="style_id" ref="style_l10n_de_level1_total" />
         <field name="sequence">800</field>
     </record>
+    <record model="mis.report.kpi" id="mis_report_bs_skr03_differenz">
+        <field name="report_id" ref="mis_report_bs_skr03" />
+        <field name="name">differenz</field>
+        <field name="description">Differenz Aktiva / Passiva</field>
+        <field
+            name="expression"
+        >aktiva + passiva if round(aktiva + passiva, 2) else AccountingNone</field>
+        <field name="type">num</field>
+        <field name="compare_method">none</field>
+        <field name="style_id" ref="style_l10n_de_imbalance" />
+        <field name="sequence">810</field>
+    </record>
 </odoo>
