@@ -6,8 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-25 07:58+0000\n"
-"PO-Revision-Date: 2026-10-25 07:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -36,11 +34,6 @@ msgid "Boxing Day"
 msgstr ""
 
 #. module: l10n_de_holidays
-#: model:ir.model,name:l10n_de_holidays.model_calendar_public_holiday_template_line
-msgid "Calendar Public Holiday Template Line"
-msgstr ""
-
-#. module: l10n_de_holidays
 #: model:calendar.public.holiday.template.line,name:l10n_de_holidays.calendar_public_holiday_template_de_christmas_day
 msgid "Christmas Day"
 msgstr ""
@@ -48,11 +41,6 @@ msgstr ""
 #. module: l10n_de_holidays
 #: model:calendar.public.holiday.template.line,name:l10n_de_holidays.calendar_public_holiday_template_de_corpus_christi
 msgid "Corpus Christi"
-msgstr ""
-
-#. module: l10n_de_holidays
-#: model:ir.model.fields,field_description:l10n_de_holidays.field_calendar_public_holiday_template_line__date_type
-msgid "Date Type"
 msgstr ""
 
 #. module: l10n_de_holidays
@@ -78,13 +66,6 @@ msgstr ""
 #. module: l10n_de_holidays
 #: model:calendar.public.holiday.template.line,name:l10n_de_holidays.calendar_public_holiday_template_de_easter_sunday
 msgid "Easter Sunday"
-msgstr ""
-
-#. module: l10n_de_holidays
-#: model:ir.model.fields,help:l10n_de_holidays.field_calendar_public_holiday_template_line__date_type
-msgid ""
-"Fixed Date: the day and month of the date are used every year.\n"
-"Other values: the date is calculated for every year."
 msgstr ""
 
 #. module: l10n_de_holidays
