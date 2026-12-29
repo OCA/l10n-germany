@@ -1,4 +1,4 @@
-from datetime import date, time, timedelta
+from datetime import date, datetime, time, timedelta
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError, ValidationError
@@ -37,6 +37,15 @@ class HrExpense(models.Model):
         readonly=True,
         help="Report generated when the expense was approved.",
     )
+    overnight_stay = fields.Boolean(
+        default=True,
+        tracking=True,
+        help="Only relevant for trips over two calendar days. With an overnight "
+        "stay, both days are paid as arrival and departure day. Without, the "
+        "trip is paid like a one day trip: once, if it takes more than 8 hours, "
+        "for the day with the larger part of the absence.",
+    )
+    show_overnight_stay = fields.Boolean(compute="_compute_number_of_travel_days")
     is_meal_allowance = fields.Boolean(compute="_compute_meal_allowance_tag")
     overlapping_meal_allowance_ids = fields.Many2many(
         "hr.expense",
@@ -120,34 +129,70 @@ class HrExpense(models.Model):
                     self.env._("Travel end must be later than travel begin.")
                 )
 
-    def _get_number_of_days(self):
+    def _get_local_travel_period(self):
+        """Return begin, end, first day and last day of the trip in the
+        timezone of the employee, or False without a valid travel period.
+
+        A trip ending at 00:00 ends with the day before.
+        """
         self.ensure_one()
         if not self.travel_begin or not self.travel_end:
-            return 0, 0
+            return False
+        # always use the timezone of the employee
         timezone = self.employee_id.tz or self.env.user.tz
         if not timezone:
             raise UserError(self.env._("Please set a timezone in user settings"))
-        local_start = fields.Datetime.context_timestamp(
-            self.with_context(tz=timezone), self.travel_begin
-        )
-        local_end = fields.Datetime.context_timestamp(
-            self.with_context(tz=timezone), self.travel_end
-        )
+        record = self.with_context(tz=timezone)
+        local_start = fields.Datetime.context_timestamp(record, self.travel_begin)
+        local_end = fields.Datetime.context_timestamp(record, self.travel_end)
         if local_end < local_start:
+            return False
+        first_day = local_start.date()
+        last_day = local_end.date()
+        if local_end.time() == time(0) and last_day > first_day:
+            last_day -= timedelta(days=1)
+        return local_start, local_end, first_day, last_day
+
+    def _is_two_day_trip(self):
+        """Only for trips over two calendar days an overnight stay is unclear."""
+        period = self._get_local_travel_period()
+        return bool(period) and (period[3] - period[2]).days == 1
+
+    def _get_single_allowance_day(self):
+        """Return the day a trip without overnight stay is paid for.
+
+        Such a trip gets at most one allowance, if it takes more than 8 hours.
+        This is a trip within one calendar day (unless it covers the whole
+        day) or a trip over midnight without overnight stay. The latter is
+        paid for the day with the larger part of the absence.
+        Returns False for all other trips.
+        """
+        period = self._get_local_travel_period()
+        if not period:
+            return False
+        local_start, local_end, first_day, last_day = period
+        if first_day == last_day:
+            whole_day = local_start.time() == time(0) and local_end.time() == time(0)
+            return False if whole_day else first_day
+        if self.overnight_stay or (last_day - first_day).days != 1:
+            return False
+        # wall clock times, the allowance follows the calendar day
+        midnight = datetime.combine(last_day, time(0))
+        before_midnight = midnight - local_start.replace(tzinfo=None)
+        after_midnight = local_end.replace(tzinfo=None) - midnight
+        return last_day if after_midnight > before_midnight else first_day
+
+    def _get_number_of_days(self):
+        self.ensure_one()
+        period = self._get_local_travel_period()
+        if not period:
             return 0, 0
+        local_start, local_end, start_date, end_date = period
 
-        start_date = local_start.date()
-        end_date = local_end.date()
-        if local_end.time() == time(0) and end_date > start_date:
-            end_date -= timedelta(days=1)
-
-        if end_date < start_date:
-            return 0, 0
-
-        if start_date == end_date:
-            if local_start.time() == time(0) and local_end.time() == time(0):
-                return 1, 0
+        if self._get_single_allowance_day():
             return 0, 1
+        if start_date == end_date:
+            return 1, 0
 
         span_days = (end_date - start_date).days + 1
         travel_days = 1 if local_start.time() != time(0) else 0
@@ -156,12 +201,13 @@ class HrExpense(models.Model):
         full_days = max(span_days - travel_days, 0)
         return full_days, travel_days
 
-    @api.depends("travel_begin", "travel_end")
+    @api.depends("travel_begin", "travel_end", "overnight_stay")
     def _compute_number_of_travel_days(self):
         for record in self:
             full_days, travel_days = record._get_number_of_days()
             record.number_of_days = full_days
             record.number_of_travel_days = travel_days
+            record.show_overnight_stay = record._is_two_day_trip()
 
     @api.depends("is_meal_allowance", "meal_allowance_rate_id")
     def _compute_currency_id(self):
@@ -174,7 +220,7 @@ class HrExpense(models.Model):
                 )
         return res
 
-    @api.onchange("travel_begin", "travel_end", "customer_id")
+    @api.onchange("travel_begin", "travel_end", "customer_id", "overnight_stay")
     def _update_meal_lines(self):
         for record in self:
             if (
@@ -189,19 +235,13 @@ class HrExpense(models.Model):
                 record.date = record.travel_end.date()
 
             if record.is_meal_allowance:
-                # always use the timezone of the employee
-                timezone = record.employee_id.tz or self.env.user.tz
-                if not timezone:
-                    raise UserError(
-                        self.env._("Please set a timezone in user settings")
-                    )
-
                 # create a line for each day in the timezone of the employee
                 # if the end date is at 00:00, the last day does not count
                 full_days, travel_days = record._get_number_of_days()
-                local_start_date = fields.Datetime.context_timestamp(
-                    record.with_context(tz=timezone), record.travel_begin
-                ).date()
+                local_start_date = (
+                    record._get_single_allowance_day()
+                    or record._get_local_travel_period()[2]
+                )
                 date_range = [
                     local_start_date + timedelta(n)
                     for n in range(full_days + travel_days)

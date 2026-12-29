@@ -683,13 +683,13 @@ class HrExpense(BaseCommon):
         ):
             expense.action_submit()
 
+    def _to_utc(self, value):
+        return (
+            self.employee_tz.localize(value).astimezone(pytz.utc).replace(tzinfo=None)
+        )
+
     def _create_meal_allowance(self, begin, end, employee=None, product=None):
-        def to_utc(value):
-            return (
-                self.employee_tz.localize(value)
-                .astimezone(pytz.utc)
-                .replace(tzinfo=None)
-            )
+        to_utc = self._to_utc
 
         return self.env["hr.expense"].create(
             {
@@ -701,6 +701,49 @@ class HrExpense(BaseCommon):
                 "company_id": self.company.id,
             }
         )
+
+    def test_trip_over_midnight_overnight_stay(self):
+        """Without an overnight stay a trip over midnight is paid like a one
+        day trip: once if it takes more than 8 hours, for the day with the
+        larger part of the absence."""
+        cases = [
+            # end, overnight stay, show checkbox, {day: amount}
+            (datetime(2023, 10, 31, 0, 0), False, False, {30: 0}),
+            (datetime(2023, 10, 31, 1, 0), False, True, {30: 0}),
+            (datetime(2023, 10, 31, 6, 0), False, True, {31: 50}),
+            (datetime(2023, 10, 31, 3, 0), False, True, {30: 0}),
+            (datetime(2023, 10, 31, 6, 0), True, True, {30: 50, 31: 50}),
+        ]
+        for end, overnight_stay, show, expected in cases:
+            with self.subTest(end=end, overnight_stay=overnight_stay):
+                expense = self._create_meal_allowance(datetime(2023, 10, 30, 20), end)
+                expense.meal_allowance_rate_id = self.rate
+                expense.overnight_stay = overnight_stay
+                expense._update_meal_lines()
+                self.assertEqual(expense.show_overnight_stay, show)
+                self.assertEqual(
+                    {
+                        line.date.day: line.expense_for_day
+                        for line in expense.meal_allowance_ids
+                    },
+                    expected,
+                )
+                self.assertEqual(expense.number_of_days, 0)
+                self.assertEqual(expense.number_of_travel_days, len(expected))
+                self.assertEqual(expense.total_amount_currency, sum(expected.values()))
+
+    def test_overnight_stay_in_form(self):
+        with Form(self.env["hr.expense"]) as form:
+            form.name = "Night trip"
+            form.employee_id = self.employee
+            form.product_id = self.product
+            form.travel_begin = self._to_utc(datetime(2023, 10, 30, 20, 0))
+            form.travel_end = self._to_utc(datetime(2023, 10, 31, 6, 0))
+            form.meal_allowance_rate_id = self.rate
+            self.assertEqual(form.total_amount_currency, 100)
+            form.overnight_stay = False
+            self.assertEqual(form.total_amount_currency, 50)
+            self.assertEqual(form.number_of_travel_days, 1)
 
     def test_overlapping_meal_allowance(self):
         """Overlapping travel periods of one employee are detected both ways."""

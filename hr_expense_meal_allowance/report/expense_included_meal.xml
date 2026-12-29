@@ -53,6 +53,15 @@
                         <span t-field="o.number_of_travel_days">1</span>
                     </div>
                 </div>
+                <div
+                    class="row"
+                    t-if="o.show_overnight_stay and not o.overnight_stay"
+                    name="without_overnight_stay"
+                >
+                    <div class="col-12 text-muted">
+                        <span>Without overnight stay</span>
+                    </div>
+                </div>
             </div>
         </div>
     </template>

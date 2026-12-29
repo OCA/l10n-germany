@@ -33,6 +33,12 @@
                                     options="{'end_date_field': 'travel_end', 'always_range': '1'}"
                                     readonly="not is_editable"
                                 />
+                                <field name="show_overnight_stay" invisible="1" />
+                                <field
+                                    name="overnight_stay"
+                                    invisible="not show_overnight_stay"
+                                    readonly="not is_editable"
+                                />
                                 <field name="customer_id" readonly="not is_editable" />
                                 <field
                                     name="meal_allowance_rate_id"
