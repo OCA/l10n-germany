@@ -86,6 +86,26 @@ class TestDatevImportCsvDtvf(AccountTestInvoicingCommon):
     def test_wizard_semicolon_separated(self):
         self._test_wizard("datev_import_csv_dtvf/examples/datev_export_semicolon.csv")
 
+    def test_account_leading_zero(self):
+        """DATEV exports account 0480 as 480"""
+        wizard = self.env["account.move.import"].create(
+            {
+                "file_to_import": b64encode(
+                    b"EXTF,700,22,Buchungsstapel,12,20230417083808874,,,,,12345,1234,20220101,"
+                    b"4,20221201,20221231,Buchungsstapel 20220101,MM,1,,,EUR,"
+                    b"\nleading,zero\n42,S,,,,,480,1200,,23/01"
+                ),
+                "force_journal_id": self.env["account.journal"]
+                .search([("type", "=", "sale")], limit=1)
+                .id,
+                "force_move_ref": "/",
+                "force_move_line_name": "/",
+            }
+        )
+        action = wizard.run_import()
+        move = self.env[action["res_model"]].browse(action["res_id"])
+        self.assertIn("0480", move.line_ids.account_id.mapped("code"))
+
     def test_wizard_broken_file(self):
         wizard = self.env["account.move.import"].create(
             {
