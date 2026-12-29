@@ -21,6 +21,8 @@
         "data/mis_report_pl_skr04.xml",
         "data/mis_report_bs_skr03.xml",
         "data/mis_report_bs_skr04.xml",
+        "data/mis_report_bs_hgb.xml",
+        "data/mis_report_pl_hgb.xml",
     ],
     "installable": True,
 }
