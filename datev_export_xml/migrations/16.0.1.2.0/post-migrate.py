@@ -23,7 +23,7 @@ def migrate(cr, version):
 
         _logger.info(f"Migrating attachment of {export}")
 
-        line = export.line_ids.create(
+        export.line_ids.create(
             {
                 "attachment_id": attachment_id,
                 "export_id": export_id,
@@ -31,4 +31,4 @@ def migrate(cr, version):
             }
         )
 
-        attachment.write({"res_model": line._name, "res_id": line.id})
+        attachment.res_field = False
