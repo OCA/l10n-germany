@@ -11,6 +11,7 @@ from lxml import etree
 
 from odoo import fields
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import mute_logger
 
 from odoo.addons.base.tests.common import BaseCommon, HttpCase
 
@@ -884,6 +885,10 @@ class TestDatevExport(BaseCommon):
 
         action = export.action_show_invalid_invoices_view()
         self.assertIn(invoice, self.InvoiceObj.search(action["domain"]))
+
+        with mute_logger("odoo.addons.datev_export_xml.models.datev_export"):
+            self.DatevExportObj.export_zip_invoice(invoice.ids)
+        self.assertFalse(invoice.datev_exported)
 
     def test_cron(self):
         self.create_in_invoice(self.customer_de)

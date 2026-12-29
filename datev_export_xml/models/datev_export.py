@@ -321,7 +321,8 @@ class DatevExport(models.Model):
         )
         datev_export.get_zip()
         datev_export._create_activity()
-        datev_export.invoice_ids.write({"datev_exported": True})
+        if datev_export.state == "done":
+            datev_export.invoice_ids.write({"datev_exported": True})
         return datev_export._return_wizard_action()
 
     def _return_wizard_action(self):
