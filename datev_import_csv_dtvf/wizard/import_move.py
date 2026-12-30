@@ -251,6 +251,13 @@ class AccountMoveImport(models.TransientModel):
         def match_account(line, speed_dict, id_field, code_field):
             line[id_field] = speed_dict.get(line[code_field].upper())
             if not line.get(id_field):
+                # Match when import = 480 and Odoo has 0480
+                acc_code_tmp = line[code_field].upper().lstrip("0")
+                for code, account_id in speed_dict.items():
+                    if code.lstrip("0") == acc_code_tmp:
+                        line[id_field] = account_id
+                        break
+            if not line.get(id_field):
                 # Match when import = 61100000 and Odoo has 611000
                 acc_code_tmp = line[code_field].upper()
                 while acc_code_tmp and acc_code_tmp[-1] == "0":
