@@ -27,6 +27,7 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.datev_api_refresh_token_expire"
     )
     datev_api_service_ids = fields.Many2many(related="company_id.datev_api_service_ids")
+    datev_api_error = fields.Char(related="company_id.datev_api_error")
 
     def action_datev_api_authorization(self):
         return self.company_id.action_datev_api_authorization()

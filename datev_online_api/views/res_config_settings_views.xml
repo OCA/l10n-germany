@@ -10,6 +10,15 @@
                         Authentication for the DATEV Online API.
                     </div>
 
+                    <div
+                        class="alert alert-danger"
+                        role="alert"
+                        invisible="not datev_api_error"
+                    >
+                        <div>An error occured during the last authorization try</div>
+                        <field name="datev_api_error" class="oe_inline" nolabel="1" />
+                    </div>
+
                     <div invisible="not datev_api_refresh_token_expire">
                         <span class="text-muted">Current token expires at:</span>
                         <field

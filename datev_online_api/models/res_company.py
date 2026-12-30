@@ -31,6 +31,10 @@ DATEV_API = {
 }
 
 
+class DATEVError(UserError):
+    pass
+
+
 def is_expired(time):
     return not time or time < datetime.now()
 
@@ -53,6 +57,7 @@ class ResCompany(models.Model):
     datev_api_token_expire = fields.Datetime()
     datev_api_service_ids = fields.Many2many("datev.api.service", readonly=True)
     datev_api_available = fields.Boolean(compute="_compute_datev_available")
+    datev_api_error = fields.Char(readonly=True)
 
     @api.depends("datev_api_refresh_token_expire", "datev_api")
     def _compute_datev_available(self):
@@ -80,6 +85,8 @@ class ResCompany(models.Model):
             )
 
         url, params = self._datev_get_auth_url()
+        # Reset the API error
+        self.datev_api_error = ""
         return {
             "type": "ir.actions.act_url",
             "url": f"{url}?{urlencode(params)}",
@@ -173,7 +180,7 @@ class ResCompany(models.Model):
         return hmac(
             env=self.env(su=True),
             scope="datev_api_oauth",
-            message=(self._name, self.id),
+            message=(self._name, self.id, self.env.uid),
         )
 
     def _datev_get_token(self, code, redirect_uri):
@@ -181,15 +188,19 @@ class ResCompany(models.Model):
 
         self.ensure_one()
 
-        data = self._datev_fetch_token(
-            "authorization_code",
-            code=code,
-            code_verifier=self.sudo().datev_api_code_verifier,
-            redirect_uri=redirect_uri,
-        )
+        try:
+            data = self._datev_fetch_token(
+                "authorization_code",
+                code=code,
+                code_verifier=self.sudo().datev_api_code_verifier,
+                redirect_uri=redirect_uri,
+            )
+        except DATEVError as e:
+            self.datev_api_error = str(e)
+            return
 
         if not data:
-            _logger.error("Authorization failed")
+            self.datev_api_error = self.env._("Authorization failed")
             return
 
         self._datev_set_tokens(data)
@@ -202,13 +213,18 @@ class ResCompany(models.Model):
 
         self.ensure_one()
 
-        data = self._datev_fetch_token(
-            "refresh_token",
-            refresh_token=self.sudo().datev_api_refresh_token,
-            scope="offline_access",
-        )
+        try:
+            data = self._datev_fetch_token(
+                "refresh_token",
+                refresh_token=self.sudo().datev_api_refresh_token,
+                scope="offline_access",
+            )
+        except DATEVError:
+            _logger.error(f"Refreshing the token failed for {self}")
+            return False
+
         if not data:
-            _logger.error("Refreshing the token failed")
+            _logger.error(f"Refreshing the token failed for {self}")
             return False
 
         self._datev_set_tokens(data)
@@ -245,24 +261,36 @@ class ResCompany(models.Model):
 
         config = self._datev_oidc_configuration()
 
+        data = {
+            "grant_type": grant_type,
+            "scope": scope or " ".join(self._datev_api_scope()),
+            "redirect_uri": url_join(self.get_base_url(), "/datev/authentication"),
+        }
+        _logger.debug(f"DATEV API {self}: POST {config['token_endpoint']} with {data}")
         response = requests.post(
             config["token_endpoint"],
             headers={"Content-type": "application/x-www-form-urlencoded"},
-            data={
-                "grant_type": grant_type,
-                "scope": scope or " ".join(self._datev_api_scope()),
-                "redirect_uri": url_join(self.get_base_url(), "/datev/authentication"),
-                **values,
-            },
+            data={**data, **values},
             auth=(self.sudo().datev_api_client_id, self.sudo().datev_api_client_secret),
             timeout=5,
         )
 
-        if response.status_code != 200:
-            _logger.error(f"Error while fetching token: {response.text}")
-            return None
+        if response.status_code == 200:
+            return response.json()
 
-        return response.json()
+        _logger.error(
+            f"Error {response.status_code} while fetching token {self}: {response.text}"
+        )
+        error_message = self.env._("DATEV API Error")
+        try:
+            error = response.json()
+        except json.JSONDecodeError as e:
+            raise DATEVError(error_message) from e
+
+        if isinstance(error, dict):
+            error_message = error.get("error_description", error_message)
+
+        raise DATEVError(error_message)
 
     def _datev_revoke_token(self):
         """Revoke the token"""
@@ -277,6 +305,7 @@ class ResCompany(models.Model):
             if not token:
                 continue
 
+            _logger.debug(f"DATEV API {self}: POST {config['revocation_endpoint']}")
             response = requests.post(
                 config["revocation_endpoint"],
                 data={"token": token},
@@ -297,6 +326,7 @@ class ResCompany(models.Model):
 
         self.sudo()._datev_ensure_api_token()
 
+        _logger.debug(f"DATEV API {self}: GET {url}")
         response = requests.get(
             url,
             headers={

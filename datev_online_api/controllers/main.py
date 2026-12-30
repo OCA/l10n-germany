@@ -54,7 +54,9 @@ class DatevApiAuth(http.Controller):
             return request.redirect(url_return)
 
         if error := kw.get("error"):
+            company.datev_api_error = error
             _logger.error(f"DATEV API: oauth error {error!r}")
-            return request.redirect(f"{url_return}?error={error}")
+            return request.redirect(url_return)
 
-        return request.redirect(f"{url_return}?error=Unknown error")
+        company.datev_api_error = request.env._("Unknown error")
+        return request.redirect(url_return)
