@@ -29,6 +29,6 @@ it depends of the process at your tax advisors side if you want to transfer the 
 
 .. hint::
 
-    It is required to use AP/AR account numbers which could be detected by DATEV as a debitor or creditor account. You might consider to change the number of your default AR / AP accounts. DATEV logic is a +1 digit number in the ranges 10000 - 69999 (AR) and 70000 -99999 (AP) in a default 4-digits chart of accounts example
+    It is required to use AP/AR account numbers which could be detected by DATEV as a debitor or creditor account. Other account numbers, e.g. the default accounts 1410 and 1610 of the SKR03, are not exported. You might consider to change the number of your default AR / AP accounts. DATEV logic is a +1 digit number in the ranges 10000 - 69999 (AR) and 70000 -99999 (AP) in a default 4-digits chart of accounts example
 
 ![image](../static/description/example_partner_config.png)
