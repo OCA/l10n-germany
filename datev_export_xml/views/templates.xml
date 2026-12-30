@@ -5,7 +5,7 @@
             t-att-name="(partner.display_name or '')[:50]"
             t-att-street="' '.join([partner.street or '', partner.street2 or ''])[:40]"
             t-att-zip="partner.zip or ''"
-            t-att-city="partner.city or ''"
+            t-att-city="(partner.city or '')[:30]"
             t-att-country="partner.country_id.code or ''"
         />
 
@@ -38,7 +38,7 @@
 
         <accounting_info
             t-att-account_no="(line.account_id.code or '').lstrip('0')"
-            t-att-cost_category_id="line.datev_analytic_account().code or ''"
+            t-att-cost_category_id="(line.datev_analytic_account().code or '')[:36]"
             t-att-booking_text="(line.name or line.product_id.name or '')[:60]"
             t-att-bu_code="line.tax_ids.l10n_de_datev_code or '0'"
         />
@@ -50,18 +50,18 @@
         <invoice_item_list
             t-if="line.product_id and prices['total_excluded']"
             t-call="datev_export_xml.export_invoice_line_item"
-            t-att-product_id="line.product_id.default_code"
+            t-att-product_id="(line.product_id.default_code or '')[:40] or None"
             t-att-description_short="(line.name or line.product_id.name)[:40]"
             t-att-net_product_price="doc.datev_format_total(prices['total_excluded'], 3)"
-            t-att-order_unit="line.product_uom_id.name"
+            t-att-order_unit="(line.product_uom_id.name or '')[:40] or None"
             t-att-quantity="'%.02f' % line.quantity"
         />
         <invoice_item_list
             t-elif="line.product_id"
             t-call="datev_export_xml.export_invoice_line_item"
-            t-att-product_id="line.product_id.default_code"
+            t-att-product_id="(line.product_id.default_code or '')[:40] or None"
             t-att-description_short="(line.name or line.product_id.name)[:40]"
-            t-att-order_unit="line.product_uom_id.name"
+            t-att-order_unit="(line.product_uom_id.name or '')[:40] or None"
             t-att-quantity="'%.02f' % line.quantity"
         />
         <invoice_item_list
@@ -141,7 +141,7 @@
             <payment_conditions
                 t-if="doc.invoice_payment_term_id"
                 t-att-due_date="doc.invoice_date_due"
-                t-att-payment_conditions_text="doc.invoice_payment_term_id.name"
+                t-att-payment_conditions_text="doc.invoice_payment_term_id.name[:60]"
             />
 
             <t
