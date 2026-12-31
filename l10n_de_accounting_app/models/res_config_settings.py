@@ -7,6 +7,7 @@ _MODULE_FIELDS = [
     "module_account_invoice_overdue_reminder",
     "module_account_credit_control",
     "module_l10n_de_mis_reports",
+    "module_account_statement_import_online_fints",
     "module_account_statement_import_sheet_file",
     "module_account_statement_import_camt54",
     "module_account_statement_import_online_paypal",
@@ -48,7 +49,12 @@ class ResConfigSettings(models.TransientModel):
         string="German MIS Reports (P&L, Balance Sheet, SKR03/04)",
     )
 
-    # Bank Import
+    # Bank Interface
+    module_account_statement_import_online_fints = fields.Boolean(
+        string="FinTS Online Statement Import",
+    )
+
+    # Other Bank Imports
     module_account_statement_import_sheet_file = fields.Boolean(
         string="CSV/Excel Bank Statement Import",
     )
