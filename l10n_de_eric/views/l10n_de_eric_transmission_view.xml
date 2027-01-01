@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- the transmissions on the tab ELSTER of a record which sends them -->
+    <record id="l10n_de_eric_transmission_view_list" model="ir.ui.view">
+        <field name="model">l10n.de.eric.transmission</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="create_date" string="Started on" />
+                <field name="create_uid" string="Started by" />
+                <field name="transfer_ticket" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-warning="state in ('started', 'received')"
+                    decoration-success="state == 'done'"
+                />
+                <field name="is_pending" column_invisible="1" />
+                <button
+                    name="action_received"
+                    type="object"
+                    string="Received"
+                    icon="fa-check"
+                    groups="account.group_account_manager"
+                    invisible="not is_pending"
+                    confirm="Does Mein ELSTER show the declaration? It is then recorded as sent."
+                />
+                <button
+                    name="action_not_received"
+                    type="object"
+                    string="Not Received"
+                    icon="fa-times"
+                    groups="account.group_account_manager"
+                    invisible="not is_pending"
+                    confirm="Doesn't Mein ELSTER show the declaration? It can then be sent again."
+                />
+            </list>
+        </field>
+    </record>
+</odoo>

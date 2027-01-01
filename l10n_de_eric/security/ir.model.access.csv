@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_de_eric_send,access_l10n_de_eric_send,model_l10n_de_eric_send,account.group_account_manager,1,1,1,0
+access_l10n_de_eric_transmission_user,access_l10n_de_eric_transmission_user,model_l10n_de_eric_transmission,account.group_account_user,1,0,0,0
+access_l10n_de_eric_transmission_manager,access_l10n_de_eric_transmission_manager,model_l10n_de_eric_transmission,account.group_account_manager,1,1,0,0

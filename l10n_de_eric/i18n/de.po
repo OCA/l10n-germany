@@ -1,0 +1,649 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_de_tax_statement_eric
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid "%(name)s can't be marked as received."
+msgstr "%(name)s kann nicht als erhalten markiert werden."
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_l10n_de_eric_mixin__is_eric_transmission_pending
+msgid "A transmission to ELSTER didn't finish: ELSTER may have received it"
+msgstr ""
+"Eine Übermittlung an ELSTER wurde nicht abgeschlossen: ELSTER hat sie "
+"möglicherweise erhalten"
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid "Another user is changing the declaration, try again in a moment."
+msgstr ""
+"Ein anderer Benutzer ändert gerade die Meldung, versuchen Sie es gleich "
+"noch einmal."
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_send_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid ""
+"Back up your data regularly, e.g. the Odoo database with the declarations "
+"and their transmission protocols."
+msgstr ""
+"Sichern Sie Ihre Daten regelmäßig, z. B. die Odoo-Datenbank mit den "
+"Meldungen und ihren Übertragungsprotokollen."
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_send_view_form
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__certificate_name
+msgid "Certificate Name"
+msgstr "Name des Zertifikats"
+
+#. module: l10n_de_eric
+#: model:ir.model,name:l10n_de_eric.model_res_company
+msgid "Companies"
+msgstr "Unternehmen"
+
+#. module: l10n_de_eric
+#: model:ir.model,name:l10n_de_eric.model_res_config_settings
+msgid "Config Settings"
+msgstr "Konfigurationseinstellungen"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__create_uid
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__create_uid
+msgid "Created by"
+msgstr "Erstellt von"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__create_date
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__create_date
+msgid "Created on"
+msgstr "Erstellt am"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__declaration
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__name
+msgid "Declaration"
+msgstr "Meldung"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__display_name
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_transmission_view_list
+msgid "Does Mein ELSTER show the declaration? It is then recorded as sent."
+msgstr "Zeigt Mein ELSTER die Meldung an? Sie wird dann als gesendet erfasst."
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_transmission_view_list
+msgid "Doesn't Mein ELSTER show the declaration? It can then be sent again."
+msgstr ""
+"Zeigt Mein ELSTER die Meldung nicht an? Sie kann dann erneut gesendet "
+"werden."
+
+#. module: l10n_de_eric
+#: model:ir.model.fields.selection,name:l10n_de_eric.selection__l10n_de_eric_transmission__state__done
+msgid "Done"
+msgstr "Erledigt"
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid "ELSTER"
+msgstr "ELSTER"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__certificate
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_company__l10n_de_eric_certificate
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_config_settings__l10n_de_eric_certificate
+msgid "ELSTER Certificate"
+msgstr "ELSTER-Zertifikat"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_company__l10n_de_eric_certificate_name
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_config_settings__l10n_de_eric_certificate_name
+msgid "ELSTER Certificate Name"
+msgstr "Name des ELSTER-Zertifikats"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_company__l10n_de_eric_pin
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_config_settings__l10n_de_eric_pin
+msgid "ELSTER Certificate PIN"
+msgstr "PIN des ELSTER-Zertifikats"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_config_settings__l10n_de_eric_hersteller_id
+msgid "ELSTER HerstellerID"
+msgstr "ELSTER-HerstellerID"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_company__l10n_de_eric_test
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_config_settings__l10n_de_eric_test
+msgid "ELSTER Test Transmission"
+msgstr "ELSTER-Testübermittlung"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__transfer_ticket
+msgid "ELSTER Transfer Ticket"
+msgstr "ELSTER-Transferticket"
+
+#. module: l10n_de_eric
+#: model:ir.model,name:l10n_de_eric.model_l10n_de_eric_transmission
+msgid "ELSTER Transmission"
+msgstr "ELSTER-Übermittlung"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_mixin__is_eric_transmission_pending
+msgid "ELSTER Transmission Pending"
+msgstr "ELSTER-Übermittlung offen"
+
+#. module: l10n_de_eric
+#: model:ir.model,name:l10n_de_eric.model_l10n_de_eric_mixin
+msgid "ELSTER Transmission with ERiC"
+msgstr "ELSTER-Übermittlung mit ERiC"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_mixin__eric_transmission_ids
+msgid "ELSTER Transmissions"
+msgstr "ELSTER-Übermittlungen"
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_transmission.py:0
+msgid "ELSTER didn't receive %(name)s, it can be sent again."
+msgstr "ELSTER hat %(name)s nicht erhalten, sie kann erneut gesendet werden."
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_transmission.py:0
+msgid ""
+"ELSTER may have received %(name)s already: its transmission started by "
+"%(user)s on %(date)s didn't finish. Check it in Mein ELSTER and mark it on "
+"the tab ELSTER of %(record)s."
+msgstr ""
+"ELSTER hat %(name)s möglicherweise schon erhalten: Die von %(user)s am "
+"%(date)s gestartete Übermittlung wurde nicht abgeschlossen. Prüfen Sie sie "
+"in Mein ELSTER und markieren Sie sie im Reiter ELSTER von %(record)s."
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid ""
+"ELSTER received %(name)s, but its answer couldn't be read: %(error)s Check "
+"the transmission in Mein ELSTER."
+msgstr ""
+"ELSTER hat %(name)s erhalten, aber die Antwort konnte nicht gelesen werden: "
+"%(error)s Prüfen Sie die Übermittlung in Mein ELSTER."
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid "ELSTER received %s as a test, it isn't declared."
+msgstr "ELSTER hat %s als Testfall erhalten, sie gilt nicht als abgegeben."
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid "ELSTER rejected the declaration: %s"
+msgstr "ELSTER hat die Meldung abgelehnt: %s"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_config_settings__l10n_de_eric_license_found
+msgid "ERiC License Found"
+msgstr "ERiC-Lizenz gefunden"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_config_settings__l10n_de_eric_privacy_notice
+msgid "ERiC Privacy Notice"
+msgstr "Datenschutzhinweis für ERiC"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_mixin__is_eric_used
+msgid "ERiC Used"
+msgstr "ERiC verwendet"
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid "ERiC failed: %(error)s"
+msgstr "ERiC ist fehlgeschlagen: %(error)s"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_l10n_de_eric_mixin__is_eric_used
+msgid "ERiC is configured on the server and sends the declarations"
+msgstr "ERiC ist auf dem Server eingerichtet und sendet die Meldungen"
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid ""
+"ERiC isn't configured: set %(option)s in the configuration file of the Odoo "
+"server to the path of libericapi.so."
+msgstr ""
+"ERiC ist nicht eingerichtet: Setzen Sie %(option)s in der "
+"Konfigurationsdatei des Odoo-Servers auf den Pfad der libericapi.so."
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_send_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid ""
+"ERiC writes log files (eric.log) on the Odoo server, which may contain "
+"personal data of the declarations. They stay there and are only passed on, "
+"e.g. to the tax administration for support, with your explicit permission."
+msgstr ""
+"ERiC schreibt Protokolldateien (eric.log) auf dem Odoo-Server, die "
+"personenbezogene Daten der Meldungen enthalten können. Sie verbleiben dort "
+"und werden nur mit Ihrer ausdrücklichen Erlaubnis weitergegeben, z. B. im "
+"Supportfall an die Finanzverwaltung."
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid ""
+"Enter the ELSTER HerstellerID in the settings: ELSTER requires it to receive"
+" a declaration from ERiC."
+msgstr ""
+"Tragen Sie die ELSTER-HerstellerID in den Einstellungen ein: ELSTER "
+"benötigt sie, um eine Meldung von ERiC zu empfangen."
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/wizards/l10n_de_eric_send.py:0
+msgid "Enter the PIN of the certificate."
+msgstr "Geben Sie die PIN des Zertifikats ein."
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_send_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid ""
+"General information of the tax administration on Articles 12 to 14 GDPR "
+"(Annex 2 of the license of ERiC)"
+msgstr ""
+"Allgemeine Informationen der Steuerverwaltung zu den Artikeln 12 bis 14 "
+"DSGVO (Anhang 2 der ERiC-Lizenz)"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__privacy_notice_read
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid "I have read the privacy information"
+msgstr "Ich habe die Datenschutzinformationen gelesen"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__id
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__is_pending
+msgid "Is Pending"
+msgstr "Ist offen"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__write_uid
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__write_uid
+msgid "Last Updated by"
+msgstr "Zuletzt aktualisiert von"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__write_date
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__write_date
+msgid "Last Updated on"
+msgstr "Zuletzt aktualisiert am"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__res_model
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__res_model
+msgid "Model"
+msgstr "Modell"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields.selection,name:l10n_de_eric.selection__l10n_de_eric_transmission__state__failed
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_transmission_view_list
+msgid "Not Received"
+msgstr "Nicht erhalten"
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid "Only accounting administrators can send to ELSTER."
+msgstr "Nur Buchhaltungsadministratoren können an ELSTER senden."
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__pin
+msgid "PIN"
+msgstr "PIN"
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/wizards/l10n_de_eric_send.py:0
+msgid "Please read the privacy information first."
+msgstr "Bitte lesen Sie zuerst die Datenschutzinformationen."
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_send_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid "Privacy Information"
+msgstr "Datenschutzinformationen"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__privacy_notice
+msgid "Privacy Notice"
+msgstr "Datenschutzhinweis"
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_send_view_form
+msgid "Send"
+msgstr "Senden"
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid ""
+"Send the declarations as test cases: ELSTER deletes them right after their "
+"receipt, they aren't declared."
+msgstr ""
+"Die Meldungen als Testfälle senden: ELSTER löscht sie direkt nach dem "
+"Eingang, sie gelten nicht als abgegeben."
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_res_company__l10n_de_eric_test
+#: model:ir.model.fields,help:l10n_de_eric.field_res_config_settings__l10n_de_eric_test
+msgid ""
+"Send the declarations with the Testmerker 700000004: ELSTER deletes them "
+"right after their receipt, they aren't declared."
+msgstr ""
+"Die Meldungen mit dem Testmerker 700000004 senden: ELSTER löscht sie direkt "
+"nach dem Eingang, sie gelten nicht als abgegeben."
+
+#. module: l10n_de_eric
+#: model:ir.model,name:l10n_de_eric.model_l10n_de_eric_send
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_send_view_form
+msgid "Send to ELSTER"
+msgstr "An ELSTER senden"
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid ""
+"Set the address of the company %(company)s first, ELSTER requires name, "
+"street, zip and city."
+msgstr ""
+"Hinterlegen Sie zuerst die Adresse des Unternehmens %(company)s, ELSTER "
+"benötigt Name, Straße, PLZ und Ort."
+
+#. module: l10n_de_eric
+#: model:ir.model.fields.selection,name:l10n_de_eric.selection__l10n_de_eric_transmission__state__started
+msgid "Started"
+msgstr "Gestartet"
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_transmission_view_list
+msgid "Started by"
+msgstr "Gestartet von"
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_transmission_view_list
+msgid "Started on"
+msgstr "Gestartet am"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_l10n_de_eric_transmission__state
+msgid ""
+"Started: ERiC sends the declaration, or the transmission was interrupted. "
+"Received: ELSTER received it, but Odoo couldn't record it. Done: ELSTER "
+"received it and Odoo recorded it. Not Received: Mein ELSTER shows it wasn't "
+"received."
+msgstr ""
+"Gestartet: ERiC sendet die Meldung, oder die Übermittlung wurde "
+"unterbrochen. Erhalten: ELSTER hat sie erhalten, aber Odoo konnte das nicht "
+"erfassen. Erledigt: ELSTER hat sie erhalten und Odoo hat es erfasst. Nicht "
+"erhalten: Mein ELSTER zeigt, dass sie nicht angekommen ist."
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__state
+msgid "State"
+msgstr "Status"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_company__l10n_de_eric_store_certificate
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_config_settings__l10n_de_eric_store_certificate
+msgid "Store the ELSTER Certificate"
+msgstr "ELSTER-Zertifikat speichern"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__is_test
+msgid "Test Transmission"
+msgstr "Testübermittlung"
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_send_view_form
+msgid ""
+"Test transmission: ELSTER deletes the declaration right after\n"
+"                    its receipt, it isn't declared."
+msgstr ""
+"Testübermittlung: ELSTER löscht die Meldung direkt nach\n"
+"                    dem Eingang, sie gilt nicht als abgegeben."
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/res_config_settings.py:0
+msgid "The ELSTER HerstellerID has five digits."
+msgstr "Die ELSTER-HerstellerID hat fünf Ziffern."
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid ""
+"The ERiC of the server can't process %(version)s: update ERiC to a version "
+"which supports it, and keep its plugins directory next to libericapi.so."
+msgstr ""
+"Das ERiC des Servers kann %(version)s nicht verarbeiten: Aktualisieren Sie "
+"ERiC auf eine Version, die sie unterstützt, und lassen Sie sein Verzeichnis "
+"plugins neben der libericapi.so."
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid ""
+"The HerstellerID ELSTER assigned to the manufacturer of the software: ELSTER"
+" requires it in every transmission with ERiC."
+msgstr ""
+"Die HerstellerID, die ELSTER dem Hersteller der Software zugeteilt hat: "
+"ELSTER benötigt sie bei jeder Übermittlung mit ERiC."
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_res_company__l10n_de_eric_certificate
+#: model:ir.model.fields,help:l10n_de_eric.field_res_config_settings__l10n_de_eric_certificate
+msgid "The certificate file (.pfx) of Mein ELSTER"
+msgstr "Die Zertifikatsdatei (.pfx) von Mein ELSTER"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_l10n_de_eric_transmission__name
+msgid "The declaration sent, e.g. UStVA_2026_01"
+msgstr "Die gesendete Meldung, z. B. UStVA_2026_01"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_res_config_settings__l10n_de_eric_hersteller_id
+msgid ""
+"The five digit ID ELSTER assigns to the manufacturer of the software which "
+"delivers the data."
+msgstr ""
+"Die fünfstellige ID, die ELSTER dem Hersteller der Software zuteilt, die "
+"die Daten liefert."
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid ""
+"The license of ERiC (%(file)s) isn't found in %(paths)s: set %(option)s in "
+"the configuration file of the Odoo server to its path. Its Anhang 2 is the "
+"privacy information users read before they send."
+msgstr ""
+"Die Lizenz von ERiC (%(file)s) wurde nicht gefunden in %(paths)s: Setzen "
+"Sie %(option)s in der Konfigurationsdatei des Odoo-Servers auf ihren Pfad. "
+"Ihr Anhang 2 enthält die Datenschutzinformationen, die Benutzer vor dem "
+"Senden lesen."
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid ""
+"The license of ERiC isn't found on the server, see the configuration of this"
+" module."
+msgstr ""
+"Die Lizenz von ERiC wurde auf dem Server nicht gefunden, siehe die "
+"Konfiguration dieses Moduls."
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid ""
+"The license of ERiC requires every user to read it before sending with ERiC,"
+" again after an update of ERiC with another license. The first transmission "
+"asks for it as well."
+msgstr ""
+"Die Lizenz von ERiC verlangt, dass jeder Benutzer sie vor dem Senden mit "
+"ERiC liest, erneut nach einem Update von ERiC mit einer anderen Lizenz. Die "
+"erste Übermittlung fragt ebenfalls danach."
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_l10n_de_eric_transmission__res_model
+msgid "The model sent"
+msgstr "Das gesendete Modell"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_l10n_de_eric_transmission__res_id
+msgid "The record whose declaration was sent"
+msgstr "Der Datensatz, dessen Meldung gesendet wurde"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_res_users__l10n_de_eric_privacy_notice_hash
+msgid ""
+"The sha256 of the license of ERiC whose privacy information the user "
+"confirmed: another license asks again"
+msgstr ""
+"Der sha256 der ERiC-Lizenz, deren Datenschutzinformationen der Benutzer "
+"bestätigt hat: Eine andere Lizenz fragt erneut"
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_transmission.py:0
+msgid "The transmission %(name)s isn't pending."
+msgstr "Die Übermittlung %(name)s ist nicht offen."
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/models/l10n_de_eric_mixin.py:0
+msgid "Transfer ticket: %s"
+msgstr "Transferticket: %s"
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/wizards/l10n_de_eric_send.py:0
+msgid "Unknown declaration %s"
+msgstr "Unbekannte Meldung %s"
+
+#. module: l10n_de_eric
+#. odoo-python
+#: code:addons/l10n_de_eric/wizards/l10n_de_eric_send.py:0
+msgid "Upload the certificate file of Mein ELSTER."
+msgstr "Laden Sie die Zertifikatsdatei von Mein ELSTER hoch."
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_config_settings__l10n_de_eric_use
+msgid "Use ERiC"
+msgstr "ERiC verwenden"
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid "Confirmed by you on"
+msgstr "Von Ihnen bestätigt am"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_config_settings__l10n_de_eric_privacy_notice_date
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_users__l10n_de_eric_privacy_notice_date
+msgid "ELSTER Privacy Notice Confirmed"
+msgstr "ELSTER-Datenschutzhinweis bestätigt"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_res_users__l10n_de_eric_privacy_notice_hash
+msgid "ELSTER Privacy Notice License"
+msgstr "ELSTER-Datenschutzhinweis Lizenz"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__is_stored
+msgid "Is Stored"
+msgstr "Ist gespeichert"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_res_company__l10n_de_eric_store_certificate
+#: model:ir.model.fields,help:l10n_de_eric.field_res_config_settings__l10n_de_eric_store_certificate
+msgid ""
+"Keep the certificate file and its PIN in the database: a declaration is sent"
+" right away, without asking for them."
+msgstr ""
+"Zertifikatsdatei und PIN in der Datenbank speichern: Eine Meldung wird dann "
+"sofort gesendet, ohne danach zu fragen."
+
+#. module: l10n_de_eric
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.res_config_settings_view_form
+msgid ""
+"Keep the certificate file of Mein ELSTER and its PIN in the database, only "
+"administrators can read them. A declaration is then sent right away."
+msgstr ""
+"Zertifikatsdatei von Mein ELSTER und PIN in der Datenbank speichern, nur "
+"Administratoren können sie lesen. Eine Meldung wird dann sofort gesendet."
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__privacy_notice_confirmed
+msgid "Privacy Notice Confirmed"
+msgstr "Datenschutzhinweis bestätigt"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields.selection,name:l10n_de_eric.selection__l10n_de_eric_transmission__state__received
+#: model_terms:ir.ui.view,arch_db:l10n_de_eric.l10n_de_eric_transmission_view_list
+msgid "Received"
+msgstr "Erhalten"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__record_name
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_transmission__res_id
+msgid "Record"
+msgstr "Datensatz"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,field_description:l10n_de_eric.field_l10n_de_eric_send__res_id
+msgid "Record ID"
+msgstr "Datensatz-ID"
+
+#. module: l10n_de_eric
+#: model:ir.model,name:l10n_de_eric.model_res_users
+msgid "User"
+msgstr "Benutzer"
+
+#. module: l10n_de_eric
+#: model:ir.model.fields,help:l10n_de_eric.field_res_users__l10n_de_eric_privacy_notice_date
+msgid ""
+"When the user confirmed having read the privacy information of the tax "
+"administration: the license of ERiC requires it before the user sends with "
+"it"
+msgstr ""
+"Wann der Benutzer bestätigt hat, die Datenschutzinformationen der "
+"Finanzverwaltung gelesen zu haben: Die Lizenz von ERiC verlangt dies, bevor "
+"der Benutzer damit sendet"
